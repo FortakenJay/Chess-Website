@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js'
 import { describe, expect, it } from 'vitest'
-import { averageAccuracy } from './classify'
+import { averageAccuracy } from './accuracy'
 import {
   accuracyFromBucket,
   applyEndgameResult,

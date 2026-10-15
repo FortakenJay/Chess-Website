@@ -1,5 +1,5 @@
 export * from './types'
-export * from './classify'
+export * from './accuracy'
 export * from './phase'
 export * from './clock'
 export * from './endgame'

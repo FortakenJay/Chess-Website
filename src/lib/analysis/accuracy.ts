@@ -1,28 +1,10 @@
-import type { Classification, EngineEval, Side } from './types'
-
-export const BLUNDER_CP = 300
-export const MISTAKE_CP = 100
-export const INACCURACY_CP = 50
-export const GOOD_CP = 20
-export const EXCELLENT_CP = 10
+import type { EngineEval, Side } from './types'
 
 /** Mate scores are mapped to a large CP so CPL arithmetic stays uniform. */
 export const MATE_CP = 100_000
 
 /** Cap used for win% / display-style accuracy (mates ≈ decisive edge, not 1000 pawns). */
 export const WIN_CAP_CP = 1000
-
-export function centipawnLoss(
-  evalBefore: EngineEval,
-  evalAfter: EngineEval,
-  mover: Side,
-): number {
-  const raw =
-    mover === 'white'
-      ? evalBefore.cp - evalAfter.cp
-      : evalAfter.cp - evalBefore.cp
-  return Math.max(0, Math.round(raw))
-}
 
 /** Soft CPL for accuracy — mates don't nuke the game score. */
 export function softCentipawnLoss(
@@ -65,13 +47,6 @@ export function moveAccuracy(
   const winLoss = Math.max(0, before - after)
   const raw = 103.1668 * Math.exp(-0.04354 * winLoss) - 3.1669
   return Math.max(0, Math.min(100, Math.round(raw * 10) / 10))
-}
-
-export function classify(loss: number): Classification {
-  if (loss >= BLUNDER_CP) return 'blunder'
-  if (loss >= MISTAKE_CP) return 'mistake'
-  if (loss >= INACCURACY_CP) return 'inaccuracy'
-  return 'fine'
 }
 
 /** Fallback when only ACPL is available (legacy aggregates). */

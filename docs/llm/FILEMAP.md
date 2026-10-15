@@ -49,7 +49,9 @@ Paths from repo root. Prefer the listed file over hunting.
 | `src/components/EnginePanel.tsx` | Engine on/off, depth, arrows, lines |
 | `src/lib/analysis/engine.node.ts` | Server engine |
 | `src/lib/analysis/analyzeGame.ts` | Full game pipeline |
-| `src/lib/analysis/classify.ts` | Accuracy, RMS, usableAccuracy |
+| `src/lib/analysis/accuracy.ts` | Win% accuracy, RMS, usableAccuracy, eval conversion |
+| `src/lib/analysis/moveClassifier.ts` | Expected-points labels, leak tier, brilliant gates |
+| `src/lib/analysis/motifs.ts` | Tactic motifs; 50cp missed-tactic gate |
 | `src/lib/analysis/openingBook.ts` | ECO board FEN |
 | `src/lib/analysis/phase.ts` | Opening/endgame cutoffs |
 | `src/lib/analysis/types.ts` | `ANALYSIS_VERSION`, FlaggedPosition |

@@ -4,7 +4,7 @@ import {
   averageAccuracy,
   moveAccuracy,
   softCentipawnLoss,
-} from './classify'
+} from './accuracy'
 import { clockBucket, parseClk } from './clock'
 import { endgameTypeOf, materialImbalance } from './endgame'
 import {

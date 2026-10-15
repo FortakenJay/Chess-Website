@@ -60,6 +60,7 @@ Rolled-up chose / considered / why. Domain notes hold the local story. Cursor mi
 | WASM then remembered ASM fallback | ASM only | WASM fails in some private-mode / worker cases |
 | Worker, then main thread | Main thread only | ⚠️ |
 | Win%-drop accuracy, RMS game accuracy | Raw ACPL / arithmetic mean | Mean reads 5–15 points high vs Chess.com |
+| Expected-points move labels | 300 / 100 / 50 centipawn buckets | Buckets had no callers. Labels already came from expected points lost |
 | Board-only FEN through move 10 for ECO | Full FEN | Clocks/EP break transpositions |
 | Persist leak tier only | Persist brilliant/book | Drills would train on cosmetics |
 | Opening ≤ move 10; endgame ≤ 13 non-pawn | Other cutoffs | Locked by tests. Product why ⚠️ |

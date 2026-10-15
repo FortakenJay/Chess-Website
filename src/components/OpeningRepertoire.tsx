@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { StatRow } from '@/components/InsightStats'
 import { ButtonLink, Panel, SegmentedControl } from '@/components/ui'
-import { accuracyFromAcpl } from '@/lib/analysis/classify'
+import { accuracyFromAcpl } from '@/lib/analysis/accuracy'
 import { gradeForAccuracy } from '@/lib/grades'
 import type { PhaseAcpl, PhaseStats, QualityStats } from '@/lib/analysis/types'
 import type { Tables } from '@/lib/supabase/database.types'

@@ -1,4 +1,4 @@
-import { accuracyFromAcpl, averageAccuracy } from './classify'
+import { accuracyFromAcpl, averageAccuracy } from './accuracy'
 import { QUALITY_COLOR } from './formatEval'
 import { phaseOf } from './phase'
 import type {

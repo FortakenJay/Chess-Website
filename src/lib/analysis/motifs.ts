@@ -1,6 +1,8 @@
 import { Chess, SQUARES, type Color, type Square } from 'chess.js'
-import { INACCURACY_CP } from './classify'
 import type { Motif } from './types'
+
+/** Centipawn loss required before a missed tactic is tagged. Not a move-quality label. */
+const MISSED_TACTIC_CP = 50
 
 const VALUE: Record<string, number> = {
   p: 1,
@@ -316,7 +318,7 @@ export function detectMotif(args: {
 
   // Omission: a decisive shot was on the board and wasn't taken.
   if (args.mateForUser) return 'missed_mate'
-  if (args.loss >= INACCURACY_CP) {
+  if (args.loss >= MISSED_TACTIC_CP) {
     const shot = tacticMotifForMove(args.fenBefore, args.bestUci)
     if (shot) return TO_MISSED[shot] ?? (shot === 'missed_mate' ? 'missed_mate' : null)
   }

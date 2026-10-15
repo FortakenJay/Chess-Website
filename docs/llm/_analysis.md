@@ -15,6 +15,10 @@ Budgets: persisted 12_000 nodes MultiPV 4; interactive Review/puzzles/drills use
 Fallbacks: WASM worker → remember fail → ASM; no worker → main thread.
 
 MUST: move accuracy from win% drop; game/strategy/endgame from RMS.
+Formulas and both curves: `docs/humans/_analysis/Analysis.md`, section "How the numbers are calculated".
+MUST: move labels from expected-points loss in `moveClassifier.ts` (`classifyExpectedPoints` → `leakClassification`).
+MUST NOT: label moves with centipawn buckets. That `classify()` path is gone.
+MUST: tag a missed tactic only when centipawn loss is at least 50 (`MISSED_TACTIC_CP` in `motifs.ts`). That gate is not a label.
 MUST: ECO match board-only FEN through move 10.
 MUST: persist leak classification only (`inaccuracy|mistake|blunder`).
 MUST NOT: persist ply tape (`AnalyzeOptions.includePlies`).

@@ -12,7 +12,7 @@ import type {
 } from './analysis/types'
 import { emptyEndgameStats, emptyQualityStats, isOmissionMotif } from './analysis/types'
 import { pct } from './analysis/summarize'
-import { usableAccuracy, usableAcpl } from './analysis/classify'
+import { usableAccuracy, usableAcpl } from './analysis/accuracy'
 import type { Tables } from './supabase/database.types'
 
 export type Timeframe = 'today' | 'week' | 'month' | 'year' | 'all'

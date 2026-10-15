@@ -22,6 +22,7 @@ MUST / MUST NOT. Violate these only with an explicit product change plus updates
 ## Analysis
 
 - MUST use win%-drop for move accuracy and RMS for game/strategy/endgame aggregates.
+- MUST label moves from expected-points loss. MUST NOT label them with centipawn buckets.
 - MUST use 12_000 nodes MultiPV 4 for persisted analysis; user depth (default 30) for interactive Review/puzzle/drill analysis arrows; depth 16 MultiPV 3 for position-drill scoring (RAM cache only).
 - MUST match ECO on board-only FEN through move 10.
 - MUST classify opening through move 10; endgame when non-pawn material ≤ 13.

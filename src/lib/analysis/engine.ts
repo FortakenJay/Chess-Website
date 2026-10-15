@@ -1,5 +1,5 @@
 import { Chess, type Square } from 'chess.js'
-import { toWhiteRelative } from './classify'
+import { toWhiteRelative } from './accuracy'
 import type { AnalysisBudget, EngineEval, EngineLine } from './types'
 
 export const ENGINE_DISPLAY_NAME = 'Stockfish 18 Lite'

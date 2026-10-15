@@ -46,6 +46,7 @@ Compressed ADRs. `⚠️` = implemented, no written product why. Full prose: `do
 - Persist budget 12k nodes MultiPV 4; Review movetime.
 - WASM → remembered fail → ASM; worker → main.
 - Accuracy = win% drop; game = RMS not mean.
+- Move labels = expected-points loss (`moveClassifier.ts`). Centipawn `classify()` removed. Missed-tactic gate is still 50cp and is not a label.
 - ECO: board FEN, through move 10.
 - Persist leak tier only.
 - Phases: opening ≤10; endgame non-pawn ≤13. ⚠️ thresholds.
