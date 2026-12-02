@@ -27,3 +27,9 @@ brings the old behaviour back on purpose.
 
 Nothing else references `public.puzzles` (no foreign keys), and every Lichess puzzle can be imported
 again from the public dump. Chess.com puzzles are all kept.
+
+## Log
+
+| Date | What ran | Before | After |
+| --- | --- | --- | --- |
+| 2026-12-02 | `02_trim_puzzles.sql` | 1,200,072 puzzles, table 415 MB, database 461 MB | 55,899 puzzles (60 per bucket at most, all 7 Chess.com puzzles kept), table 21 MB, database 67 MB |
