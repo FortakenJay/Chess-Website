@@ -5,8 +5,14 @@
  * Full dump (https://database.lichess.org/#puzzles):
  *   npm run puzzles:download -- --full
  *
+ * The full import is capped per bucket, because the app only ever asks for 120 puzzles at a time and
+ * the whole dump is millions of rows. A bucket is phase + motif + colour + a 100-point rating band.
+ *
  * Optional:
- *   --limit 50000     cap how many rows to import (0 = entire dump)
+ *   --per-bucket 60   most puzzles kept per bucket (0 = no cap: the entire dump, millions of rows)
+ *   --min-popularity 80   skip puzzles Lichess players rated below this (-100..100)
+ *   --min-plays 100   skip puzzles played fewer times than this
+ *   --limit 50000     stop after this many kept rows (0 = no limit)
  *   --seed 3000       how many to write into public/data/lichess-puzzles.json
  *   --skip-db         only write the local JSON seed
  *   --reuse-zst       skip re-download if tmp/lichess_db_puzzle.csv.zst exists
@@ -297,7 +303,12 @@ async function flushBatch(supabase, batch, totals) {
   batch.length = 0
 }
 
-async function importFullDump({ limit, seedSize, skipDb }) {
+/** phase + motif + colour + 100-point rating band: the same shape the app filters by. */
+function bucketKey(puzzle) {
+  return `${puzzle.phase}|${puzzle.motif ?? ''}|${puzzle.color}|${Math.floor((puzzle.rating ?? 0) / 100)}`
+}
+
+async function importFullDump({ limit, seedSize, skipDb, perBucket, minPopularity, minPlays }) {
   await ensureDumpDownloaded(hasFlag('--reuse-zst'))
   const supabase = skipDb ? null : await createSupabase()
   if (!skipDb && !supabase) {
@@ -316,6 +327,9 @@ async function importFullDump({ limit, seedSize, skipDb }) {
   const seed = []
   const totals = { upserted: 0 }
   const BATCH = 400
+  const buckets = new Map()
+  let capped = 0
+  let unpopular = 0
 
   for await (const line of lines) {
     if (!header) {
@@ -329,10 +343,27 @@ async function importFullDump({ limit, seedSize, skipDb }) {
     }
     if (!line) continue
     scanned += 1
-    const puzzle = normalizeCsvRow(parseCsvLine(line), idx)
+    const cols = parseCsvLine(line)
+    if (
+      (idx.Popularity != null && Number(cols[idx.Popularity]) < minPopularity) ||
+      (idx.NbPlays != null && Number(cols[idx.NbPlays]) < minPlays)
+    ) {
+      unpopular += 1
+      continue
+    }
+    const puzzle = normalizeCsvRow(cols, idx)
     if (!puzzle) {
       skipped += 1
       continue
+    }
+    if (perBucket > 0) {
+      const key = bucketKey(puzzle)
+      const have = buckets.get(key) ?? 0
+      if (have >= perBucket) {
+        capped += 1
+        continue
+      }
+      buckets.set(key, have + 1)
     }
     kept += 1
     if (seed.length < seedSize) seed.push(puzzle)
@@ -353,6 +384,9 @@ async function importFullDump({ limit, seedSize, skipDb }) {
   console.log(
     `\nDone. scanned=${scanned.toLocaleString()} kept=${kept.toLocaleString()} skipped=${skipped.toLocaleString()} upserted=${totals.upserted.toLocaleString()}`,
   )
+  console.log(
+    `Left out: ${capped.toLocaleString()} over the per-bucket cap, ${unpopular.toLocaleString()} below the popularity or plays floor. Buckets filled: ${buckets.size.toLocaleString()}.`,
+  )
   return seed
 }
 
@@ -366,8 +400,8 @@ async function writeSeed(puzzles, source) {
       count: puzzles.length,
       note:
         source === CSV_URL
-          ? 'Offline seed sampled from the public Lichess puzzle dump. Full catalog lives in Supabase.'
-          : 'Curated Lichess pack via batch API. Re-run with --full to import the whole dump into Supabase.',
+          ? 'Offline seed sampled from the public Lichess puzzle dump. A capped catalog lives in Supabase.'
+          : 'Curated Lichess pack via batch API. Re-run with --full to import a capped sample of the dump into Supabase.',
       puzzles,
     }),
   )
@@ -380,17 +414,25 @@ async function main() {
   const skipDb = hasFlag('--skip-db')
   const limit = Math.max(0, Number(argValue('--limit', '0')) || 0)
   const seedSize = Math.max(0, Number(argValue('--seed', full ? '3000' : '0')) || (full ? 3000 : 0))
+  const perBucketArg = Number(argValue('--per-bucket', '60'))
+  const perBucket = Number.isFinite(perBucketArg) ? Math.max(0, perBucketArg) : 60
+  const minPopularity = Number(argValue('--min-popularity', '80')) || 0
+  const minPlays = Math.max(0, Number(argValue('--min-plays', '100')) || 0)
 
   if (full) {
     console.log(
-      limit > 0
-        ? `Importing up to ${limit.toLocaleString()} puzzles from the Lichess dump…`
-        : 'Importing the ENTIRE Lichess puzzle dump (millions of rows)…',
+      perBucket > 0
+        ? `Importing from the Lichess dump: at most ${perBucket} puzzles per bucket (phase, motif, colour, 100-point rating band)…`
+        : 'Importing the ENTIRE Lichess puzzle dump (millions of rows): --per-bucket 0 was given…',
     )
+    if (limit > 0) console.log(`Stopping after ${limit.toLocaleString()} kept rows (--limit).`)
     const seed = await importFullDump({
       limit,
       seedSize: seedSize || 3000,
       skipDb,
+      perBucket,
+      minPopularity,
+      minPlays,
     })
     await writeSeed(seed, CSV_URL)
     return
