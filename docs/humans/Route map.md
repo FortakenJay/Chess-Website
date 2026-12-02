@@ -66,4 +66,4 @@ flowchart TB
 | `/preview` | `preview.tsx` | Live product proof, fixed player |
 | `/api/sync-user` | `api/sync-user.ts` | Cron + `CRON_SECRET` |
 
-Nav in [[Shared]] lives in `AppShell`: Results, Positions, Drill, Puzzles, Trainer, Roadmap, Review. Owner-only: Analyze / Sync.
+Nav in [[Shared]] lives in `AppShell`: Results, Train, Review. Train opens a hub (`/train/$username`) that lists Drill, Puzzles, Opening trainer, Roadmap and All positions. Owner-only: Sync.

@@ -15,7 +15,7 @@ Depends: `_platform`, `_identity` (avatar, owner).
 MUST:
 - Phone-first. Tap ≥ 44px. Safe-area + `viewport-fit=cover`. Inputs ≥ 16px.
 - Dense board pages: `100dvh`, no footer, board from min leftover dimension.
-- Analysis nav: one `overflow-x-auto` row, no wrap.
+- Analysis nav: three items (Results, Train, Review) plus owner-only Sync. A new practice mode goes on the Train hub (`train.$username.tsx`) and into `TRAIN_ROUTES`, not into the header.
 - Press-scale on normal buttons only (not quiet/list/review).
 - Interactive chrome from `src/components/ui` (`Button`, `Chip`, `TabBar`, `FormField`, `ActionRow`, `Callout`). Engine analysis chrome is `EnginePanel` (depth, arrows, lines). Do not restyle one-off controls.
 - Chart colors: green improve, red-orange harm, bone secondary, square caps.

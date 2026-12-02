@@ -27,6 +27,7 @@ import { Route as ReviewIndexRouteImport } from './routes/review.index'
 import { Route as ReviewUsernameRouteImport } from './routes/review.$username'
 import { Route as RoadmapUsernameRouteImport } from './routes/roadmap.$username'
 import { Route as StrategyUsernameRouteImport } from './routes/strategy.$username'
+import { Route as TrainUsernameRouteImport } from './routes/train.$username'
 import { Route as TrainerUsernameRouteImport } from './routes/trainer.$username'
 import { Route as ResultsUsernameIndexRouteImport } from './routes/results.$username.index'
 import { Route as ResultsUsernameEndgamesRouteImport } from './routes/results.$username.endgames'
@@ -123,6 +124,11 @@ const StrategyUsernameRoute = StrategyUsernameRouteImport.update({
   path: '/strategy/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrainUsernameRoute = TrainUsernameRouteImport.update({
+  id: '/train/$username',
+  path: '/train/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainerUsernameRoute = TrainerUsernameRouteImport.update({
   id: '/trainer/$username',
   path: '/trainer/$username',
@@ -167,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/review/$username': typeof ReviewUsernameRoute
   '/roadmap/$username': typeof RoadmapUsernameRoute
   '/strategy/$username': typeof StrategyUsernameRoute
+  '/train/$username': typeof TrainUsernameRoute
   '/trainer/$username': typeof TrainerUsernameRoute
   '/review/': typeof ReviewIndexRoute
   '/results/$username/endgames': typeof ResultsUsernameEndgamesRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByTo {
   '/review/$username': typeof ReviewUsernameRoute
   '/roadmap/$username': typeof RoadmapUsernameRoute
   '/strategy/$username': typeof StrategyUsernameRoute
+  '/train/$username': typeof TrainUsernameRoute
   '/trainer/$username': typeof TrainerUsernameRoute
   '/review': typeof ReviewIndexRoute
   '/results/$username/endgames': typeof ResultsUsernameEndgamesRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   '/review/$username': typeof ReviewUsernameRoute
   '/roadmap/$username': typeof RoadmapUsernameRoute
   '/strategy/$username': typeof StrategyUsernameRoute
+  '/train/$username': typeof TrainUsernameRoute
   '/trainer/$username': typeof TrainerUsernameRoute
   '/review/': typeof ReviewIndexRoute
   '/results/$username/endgames': typeof ResultsUsernameEndgamesRoute
@@ -243,6 +252,7 @@ export interface FileRouteTypes {
     | '/review/$username'
     | '/roadmap/$username'
     | '/strategy/$username'
+    | '/train/$username'
     | '/trainer/$username'
     | '/review/'
     | '/results/$username/endgames'
@@ -266,6 +276,7 @@ export interface FileRouteTypes {
     | '/review/$username'
     | '/roadmap/$username'
     | '/strategy/$username'
+    | '/train/$username'
     | '/trainer/$username'
     | '/review'
     | '/results/$username/endgames'
@@ -291,6 +302,7 @@ export interface FileRouteTypes {
     | '/review/$username'
     | '/roadmap/$username'
     | '/strategy/$username'
+    | '/train/$username'
     | '/trainer/$username'
     | '/review/'
     | '/results/$username/endgames'
@@ -316,6 +328,7 @@ export interface RootRouteChildren {
   ResultsUsernameRoute: typeof ResultsUsernameRouteWithChildren
   RoadmapUsernameRoute: typeof RoadmapUsernameRoute
   StrategyUsernameRoute: typeof StrategyUsernameRoute
+  TrainUsernameRoute: typeof TrainUsernameRoute
   TrainerUsernameRoute: typeof TrainerUsernameRoute
 }
 
@@ -447,6 +460,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StrategyUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/train/$username': {
+      id: '/train/$username'
+      path: '/train/$username'
+      fullPath: '/train/$username'
+      preLoaderRoute: typeof TrainUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trainer/$username': {
       id: '/trainer/$username'
       path: '/trainer/$username'
@@ -533,6 +553,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResultsUsernameRoute: ResultsUsernameRouteWithChildren,
   RoadmapUsernameRoute: RoadmapUsernameRoute,
   StrategyUsernameRoute: StrategyUsernameRoute,
+  TrainUsernameRoute: TrainUsernameRoute,
   TrainerUsernameRoute: TrainerUsernameRoute,
 }
 export const routeTree = rootRouteImport
