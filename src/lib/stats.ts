@@ -69,6 +69,24 @@ export function inTimeframe(
   return !start || (key !== '' && key >= start)
 }
 
+/**
+ * The narrowest period with enough games to say something, so Results never opens on an empty
+ * month. Today and the last 7 days are never the default: too few games for a verdict.
+ */
+export function defaultTimeframe(
+  dates: Array<string | Date | null | undefined>,
+  minGames = 10,
+  now = new Date(),
+): Timeframe {
+  for (const timeframe of ['month', 'year'] as const) {
+    let count = 0
+    for (const date of dates) {
+      if (inTimeframe(date, timeframe, now) && ++count >= minGames) return timeframe
+    }
+  }
+  return 'all'
+}
+
 export function gameTrend(games: Tables<'games'>[], timeframe: Timeframe) {
   const daily = timeframe === 'today' || timeframe === 'week' || timeframe === 'month'
   const buckets = new Map<string, { errors: number; blunders: number; moves: number }>()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dateKey, inTimeframe, openingRepertoire, timeframeStart } from './stats'
+import { dateKey, defaultTimeframe, inTimeframe, openingRepertoire, timeframeStart } from './stats'
 import type { Tables } from './supabase/database.types'
 
 function game(partial: Partial<Tables<'games'>>): Tables<'games'> {
@@ -58,6 +58,25 @@ describe('timeframe filters', () => {
   it('reads ISO timestamps and Date values as calendar days', () => {
     expect(dateKey('2026-08-14T23:10:00.000Z')).toBe('2026-08-14')
     expect(inTimeframe('2026-08-14T18:00:00.000Z', 'week', saturday)).toBe(true)
+  })
+})
+
+describe('default timeframe', () => {
+  const now = new Date(2026, 11, 2, 12)
+  const days = (count: number, month: string) =>
+    Array.from({ length: count }, (_, i) => `2026-${month}-${String(i + 1).padStart(2, '0')}`)
+
+  it('opens on this month when it has enough games', () => {
+    expect(defaultTimeframe(days(2, '12').concat(days(8, '12')), 10, now)).toBe('month')
+  })
+
+  it('widens to the year when this month is thin, so the page never opens empty', () => {
+    expect(defaultTimeframe([...days(1, '12'), ...days(20, '11')], 10, now)).toBe('year')
+  })
+
+  it('falls back to all time for an old or small library', () => {
+    expect(defaultTimeframe(['2024-03-01', '2024-03-02'], 10, now)).toBe('all')
+    expect(defaultTimeframe([], 10, now)).toBe('all')
   })
 })
 

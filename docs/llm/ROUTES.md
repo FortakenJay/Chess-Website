@@ -14,10 +14,11 @@ File routes in `src/routes/`. `$username` = Chess.com handle.
 | `/signup` | `signup.tsx` | Public; validates handle before signup |
 | `/auth/callback` | `auth.callback.tsx` | PKCE |
 | `/results/$username` | `results.$username.tsx` | Public read |
-| `/results/$username/` | `results.$username.index.tsx` | Overview: training loop, then charts |
+| `/results/$username/` | `results.$username.index.tsx` | Overview: biggest leak + one action, next steps, charts behind a disclosure |
 | `/results/$username/openings` | `results.$username.openings.tsx` | White/Black lists, no peer column |
 | `/results/$username/strategy` | `results.$username.strategy.tsx` | Peer RPC |
 | `/results/$username/endgames` | `results.$username.endgames.tsx` | Peer RPC |
+| `/train/$username` | `train.$username.tsx` | Public. Hub: Drill, Puzzles, Opening trainer, Roadmap, All positions |
 | `/positions/$username` | `positions.$username.tsx` | Public read; filters → drill query |
 | `/drill/$username` | `drill.$username.tsx` | Public practice; attempts owner-only |
 | `/puzzles/$username` | `puzzles.$username.tsx` | Public |
@@ -32,4 +33,4 @@ File routes in `src/routes/`. `$username` = Chess.com handle.
 | `/openings/$username` | `openings.$username.tsx` | Redirect → Results openings |
 | `/api/sync-user` | `api/sync-user.ts` | `Authorization: Bearer CRON_SECRET` |
 
-AppShell nav: Results, Positions, Drill, Puzzles, Trainer, Roadmap, Review. Owner-only Analyze/Sync when `profile.chess_com_username === route username`.
+AppShell nav: Results, Train, Review. Train is one item for `/train`, `/drill`, `/puzzles`, `/trainer`, `/roadmap` and `/positions` (`TRAIN_ROUTES` in `AppShell.tsx`) and is marked active on all of them. Owner-only Sync when `profile.chess_com_username === route username`.

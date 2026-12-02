@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from '@tanstack/react-router'
+import { Link, useRouterState } from '@tanstack/react-router'
 import { BrandLogo } from '@/components/BrandLogo'
 import { PlayerAvatar } from '@/components/PlayerAvatar'
 import { Button, ButtonLink, TextLink, tabItemVariants } from '@/components/ui'
@@ -8,6 +8,9 @@ import { useBackgroundSync } from '@/lib/backgroundSync'
 import { cn } from '@/lib/cn'
 import { getBrowserClient } from '@/lib/supabase/browser'
 import { usePlayerAvatar } from '@/lib/usePlayerAvatar'
+
+/** Everything under Train. The header shows one item for all of them. */
+const TRAIN_ROUTES = ['train', 'drill', 'puzzles', 'trainer', 'roadmap', 'positions']
 
 function AnalysisNav({
   username,
@@ -21,6 +24,9 @@ function AnalysisNav({
   linkClassName?: string
 }) {
   const linkClass = cn(tabItemVariants({ active: false, surface: 'header' }), linkClassName)
+  const activeClass = tabItemVariants({ active: true, surface: 'header' })
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const training = TRAIN_ROUTES.some((route) => pathname.startsWith(`/${route}/`))
 
   return (
     <nav className={className} aria-label="Analysis">
@@ -29,55 +35,23 @@ function AnalysisNav({
         params={{ username }}
         className={linkClass}
         activeOptions={{ exact: false }}
-        activeProps={{ className: tabItemVariants({ active: true, surface: 'header' }) }}
+        activeProps={{ className: activeClass }}
       >
         Results
       </Link>
       <Link
-        to="/positions/$username"
+        to="/train/$username"
         params={{ username }}
-        className={linkClass}
-        activeProps={{ className: tabItemVariants({ active: true, surface: 'header' }) }}
+        className={cn(linkClass, training && activeClass)}
+        aria-current={training ? 'page' : undefined}
       >
-        Positions
-      </Link>
-      <Link
-        to="/drill/$username"
-        params={{ username }}
-        className={linkClass}
-        activeProps={{ className: tabItemVariants({ active: true, surface: 'header' }) }}
-      >
-        Drill
-      </Link>
-      <Link
-        to="/puzzles/$username"
-        params={{ username }}
-        className={linkClass}
-        activeProps={{ className: tabItemVariants({ active: true, surface: 'header' }) }}
-      >
-        Puzzles
-      </Link>
-      <Link
-        to="/trainer/$username"
-        params={{ username }}
-        className={linkClass}
-        activeProps={{ className: tabItemVariants({ active: true, surface: 'header' }) }}
-      >
-        Trainer
-      </Link>
-      <Link
-        to="/roadmap/$username"
-        params={{ username }}
-        className={linkClass}
-        activeProps={{ className: tabItemVariants({ active: true, surface: 'header' }) }}
-      >
-        Roadmap
+        Train
       </Link>
       <Link
         to="/review/$username"
         params={{ username }}
         className={linkClass}
-        activeProps={{ className: tabItemVariants({ active: true, surface: 'header' }) }}
+        activeProps={{ className: activeClass }}
       >
         Review
       </Link>
@@ -86,7 +60,7 @@ function AnalysisNav({
           to="/analyze/$username"
           params={{ username }}
           className={linkClass}
-          activeProps={{ className: tabItemVariants({ active: true, surface: 'header' }) }}
+          activeProps={{ className: activeClass }}
         >
           Sync
         </Link>
