@@ -27,6 +27,7 @@ File routes in `src/routes/`. `$username` = Chess.com handle.
 | `/review` | `review.tsx` / `review.index.tsx` | Ephemeral |
 | `/review/$username` | `review.$username.tsx` | Ephemeral; live analysis uses shared depth prefs |
 | `/analyze/$username` | `analyze.$username.tsx` | Owner sync UI |
+| `/import/$username` | `import.$username.tsx` | Owner only. Board games: PGN upload/paste → analyse → `persistGames(..., { updateSyncState: false })`. Logic in `src/lib/otb.ts` |
 | `/preview` | `preview.tsx` | Marketing proof |
 | `/strategy/$username` | `strategy.$username.tsx` | Redirect → Results strategy |
 | `/endgames/$username` | `endgames.$username.tsx` | Redirect → Results endgames |

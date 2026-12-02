@@ -19,6 +19,7 @@ import { Route as ApiSyncUserRouteImport } from './routes/api/sync-user'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as DrillUsernameRouteImport } from './routes/drill.$username'
 import { Route as EndgamesUsernameRouteImport } from './routes/endgames.$username'
+import { Route as ImportUsernameRouteImport } from './routes/import.$username'
 import { Route as OpeningsUsernameRouteImport } from './routes/openings.$username'
 import { Route as PositionsUsernameRouteImport } from './routes/positions.$username'
 import { Route as PuzzlesUsernameRouteImport } from './routes/puzzles.$username'
@@ -82,6 +83,11 @@ const DrillUsernameRoute = DrillUsernameRouteImport.update({
 const EndgamesUsernameRoute = EndgamesUsernameRouteImport.update({
   id: '/endgames/$username',
   path: '/endgames/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImportUsernameRoute = ImportUsernameRouteImport.update({
+  id: '/import/$username',
+  path: '/import/$username',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OpeningsUsernameRoute = OpeningsUsernameRouteImport.update({
@@ -166,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/auth/callback': typeof AuthCallbackRoute
   '/drill/$username': typeof DrillUsernameRoute
   '/endgames/$username': typeof EndgamesUsernameRoute
+  '/import/$username': typeof ImportUsernameRoute
   '/openings/$username': typeof OpeningsUsernameRoute
   '/positions/$username': typeof PositionsUsernameRoute
   '/puzzles/$username': typeof PuzzlesUsernameRoute
@@ -191,6 +198,7 @@ export interface FileRoutesByTo {
   '/auth/callback': typeof AuthCallbackRoute
   '/drill/$username': typeof DrillUsernameRoute
   '/endgames/$username': typeof EndgamesUsernameRoute
+  '/import/$username': typeof ImportUsernameRoute
   '/openings/$username': typeof OpeningsUsernameRoute
   '/positions/$username': typeof PositionsUsernameRoute
   '/puzzles/$username': typeof PuzzlesUsernameRoute
@@ -217,6 +225,7 @@ export interface FileRoutesById {
   '/auth/callback': typeof AuthCallbackRoute
   '/drill/$username': typeof DrillUsernameRoute
   '/endgames/$username': typeof EndgamesUsernameRoute
+  '/import/$username': typeof ImportUsernameRoute
   '/openings/$username': typeof OpeningsUsernameRoute
   '/positions/$username': typeof PositionsUsernameRoute
   '/puzzles/$username': typeof PuzzlesUsernameRoute
@@ -245,6 +254,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/drill/$username'
     | '/endgames/$username'
+    | '/import/$username'
     | '/openings/$username'
     | '/positions/$username'
     | '/puzzles/$username'
@@ -270,6 +280,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/drill/$username'
     | '/endgames/$username'
+    | '/import/$username'
     | '/openings/$username'
     | '/positions/$username'
     | '/puzzles/$username'
@@ -295,6 +306,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/drill/$username'
     | '/endgames/$username'
+    | '/import/$username'
     | '/openings/$username'
     | '/positions/$username'
     | '/puzzles/$username'
@@ -322,6 +334,7 @@ export interface RootRouteChildren {
   AuthCallbackRoute: typeof AuthCallbackRoute
   DrillUsernameRoute: typeof DrillUsernameRoute
   EndgamesUsernameRoute: typeof EndgamesUsernameRoute
+  ImportUsernameRoute: typeof ImportUsernameRoute
   OpeningsUsernameRoute: typeof OpeningsUsernameRoute
   PositionsUsernameRoute: typeof PositionsUsernameRoute
   PuzzlesUsernameRoute: typeof PuzzlesUsernameRoute
@@ -402,6 +415,13 @@ declare module '@tanstack/react-router' {
       path: '/endgames/$username'
       fullPath: '/endgames/$username'
       preLoaderRoute: typeof EndgamesUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/import/$username': {
+      id: '/import/$username'
+      path: '/import/$username'
+      fullPath: '/import/$username'
+      preLoaderRoute: typeof ImportUsernameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/openings/$username': {
@@ -547,6 +567,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthCallbackRoute: AuthCallbackRoute,
   DrillUsernameRoute: DrillUsernameRoute,
   EndgamesUsernameRoute: EndgamesUsernameRoute,
+  ImportUsernameRoute: ImportUsernameRoute,
   OpeningsUsernameRoute: OpeningsUsernameRoute,
   PositionsUsernameRoute: PositionsUsernameRoute,
   PuzzlesUsernameRoute: PuzzlesUsernameRoute,

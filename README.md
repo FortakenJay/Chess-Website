@@ -59,8 +59,9 @@ LEAK is the trainer in a set of three.
 | [Pawnder](https://github.com/FortakenJay/pawnder) | A coach beside the board that speaks up on a blunder and remembers what you keep missing | Its page links the weakness you keep repeating straight to `/drill/<you>?motif=...` here |
 | **LEAK** (this one) | Finds where a rating leaks across a library of games, then drills those positions | |
 
-Not built yet: importing over-the-board games into the stored library. Review reads a pasted PGN in
-memory and keeps nothing.
+Board games: `/import/<you>` (owner only, linked from Sync) reads PGN files from the camera or any
+PGN, asks which side you played, analyses them in the browser and stores them with `time_class = 'otb'`
+and a `game_link` starting `otb:`. They count in Results and Drill like Chess.com games.
 
 ## Setup
 

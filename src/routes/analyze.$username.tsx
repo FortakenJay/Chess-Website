@@ -138,6 +138,9 @@ function AnalyzePage() {
           <ButtonLink to="/results/$username" params={{ username: name }} variant="secondary">
             {sync.phase === 'complete' ? 'Open results' : 'Continue to results'}
           </ButtonLink>
+          <ButtonLink to="/import/$username" params={{ username: name }} variant="ghost">
+            Add board games
+          </ButtonLink>
         </ActionRow>
       </div>
     </AppShell>

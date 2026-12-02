@@ -12,6 +12,7 @@ import type {
 } from '@/lib/analysis/types'
 import { ALL_MOTIFS, ENDGAME_LABEL, MOTIF_LABEL, PHASE_LABEL } from '@/lib/stats'
 import type { Tables } from '@/lib/supabase/database.types'
+import { isOtbLink } from '@/lib/otb'
 
 export type PositionFilters = {
   phase: Phase | ''
@@ -313,14 +314,18 @@ export function PositionsTable({
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <ClassificationBadge value={row.classification as Exclude<Classification, 'fine'>} />
-              <a
-                href={row.game_link}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink"
-              >
-                Game
-              </a>
+              {isOtbLink(row.game_link) ? (
+                <span className="inline-flex min-h-11 items-center text-sm text-muted">Board game</span>
+              ) : (
+                <a
+                  href={row.game_link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm text-muted hover:text-ink"
+                >
+                  Game
+                </a>
+              )}
               <Link
                 to="/drill/$username"
                 params={{ username }}
@@ -365,14 +370,18 @@ export function PositionsTable({
                 </td>
                 <td className="px-3 py-2 font-mono text-xs">{row.san}</td>
                 <td className="px-3 py-2 text-right">
-                  <a
-                    href={row.game_link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mr-3 text-xs text-muted hover:text-ink"
-                  >
-                    Game
-                  </a>
+                  {isOtbLink(row.game_link) ? (
+                    <span className="mr-3 text-xs text-muted">Board</span>
+                  ) : (
+                    <a
+                      href={row.game_link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mr-3 text-xs text-muted hover:text-ink"
+                    >
+                      Game
+                    </a>
+                  )}
                   <Link
                     to="/drill/$username"
                     params={{ username }}
