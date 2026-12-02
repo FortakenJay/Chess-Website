@@ -19,3 +19,10 @@ MUST: owner mutations only if route username === `profiles.chess_com_username`.
 Auth is email/password + PKCE. README magic-link is stale — do not reintroduce copy that claims magic-link unless you change the forms.
 
 Rule: `.cursor/rules/auth.mdc`.
+
+Sign-up edges (all in `src/lib/authMessages.ts`, `SignupForm.tsx`, `auth.callback.tsx`):
+MUST: errors go through `friendlyAuthError`; never show raw Supabase or Postgres text.
+MUST: an existing email is detected by `data.user.identities.length === 0` (Supabase reports success and sends nothing).
+MUST: `/auth/callback` waits on `getSession()` before exchanging `?code=` itself (supabase-js already exchanges it at start); a failed exchange shows "Email confirmed, log in" because the link confirms the account even when it is opened in another browser.
+MUST: `next` goes through `safeNextPath`.
+`purge_expired_games` is callable by `authenticated` and `service_role` only, and refuses an API caller with no linked username (migration `20261202000000`).

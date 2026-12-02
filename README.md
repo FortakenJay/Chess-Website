@@ -49,6 +49,19 @@ Row-level security lets anyone read analysis by username. Writes (sync, drill at
 
 Longer write-up, with diagrams: [`docs/humans/Architecture.md`](docs/humans/Architecture.md). Open the `docs/` folder as an Obsidian vault. Agent notes start at [`docs/llm/INDEX.md`](docs/llm/INDEX.md).
 
+## Three projects, one loop
+
+LEAK is the trainer in a set of three.
+
+| Project | Job | Link to LEAK |
+|---|---|---|
+| [Chess YOLO Vision](https://github.com/FortakenJay/chess-yolo-vision) | A camera that watches a real board and writes the game down as a PGN | Paste that PGN into **Review** and an over-the-board game gets the same move-by-move treatment as an online one |
+| [Pawnder](https://github.com/FortakenJay/pawnder) | A coach beside the board that speaks up on a blunder and remembers what you keep missing | Its page links the weakness you keep repeating straight to `/drill/<you>?motif=...` here |
+| **LEAK** (this one) | Finds where a rating leaks across a library of games, then drills those positions | |
+
+Not built yet: importing over-the-board games into the stored library. Review reads a pasted PGN in
+memory and keeps nothing.
+
 ## Setup
 
 1. Copy `.env.example` to `.env.local`.

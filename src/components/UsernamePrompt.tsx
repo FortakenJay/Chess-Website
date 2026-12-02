@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { lookupPlayer } from '@/lib/chesscom.functions'
 import { useAuth } from '@/lib/auth'
+import { friendlyAuthError } from '@/lib/authMessages'
 import { linkChessUsername } from '@/lib/profile'
 import { isLikelyUsername, normalizeUsername } from '@/lib/username'
 import { Button, Callout, FormField, Kicker, fieldControlClass } from '@/components/ui'
@@ -9,7 +10,8 @@ import { Button, Callout, FormField, Kicker, fieldControlClass } from '@/compone
 export function UsernamePrompt() {
   const { user, refreshProfile } = useAuth()
   const navigate = useNavigate()
-  const [username, setUsername] = useState('')
+  const signedUpAs = user?.user_metadata?.chess_com_username
+  const [username, setUsername] = useState(typeof signedUpAs === 'string' ? signedUpAs : '')
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
@@ -29,7 +31,7 @@ export function UsernamePrompt() {
       await refreshProfile()
       await navigate({ to: '/analyze/$username', params: { username: handle } })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not link that username')
+      setError(friendlyAuthError(err, 'Could not link that username'))
     } finally {
       setPending(false)
     }

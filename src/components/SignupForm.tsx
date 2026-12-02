@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
+import { friendlyAuthError, signupRedirect } from '@/lib/authMessages'
 import { lookupPlayer } from '@/lib/chesscom.functions'
 import { useAuth } from '@/lib/auth'
 import { linkChessUsername } from '@/lib/profile'
 import { getBrowserClient } from '@/lib/supabase/browser'
 import { isLikelyUsername, normalizeUsername } from '@/lib/username'
-import { Button, FormField, fieldControlClass } from '@/components/ui'
+import { Button, ButtonLink, FormField, fieldControlClass } from '@/components/ui'
 
 const MIN_PASSWORD = 8
 const MAX_PASSWORD = 72
@@ -83,6 +84,28 @@ export function SignupForm() {
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
   const [needsEmail, setNeedsEmail] = useState(false)
+  const [handle, setHandle] = useState('')
+  const [resendIn, setResendIn] = useState(0)
+  const [resendNote, setResendNote] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (resendIn <= 0) return
+    const timer = window.setTimeout(() => setResendIn((seconds) => seconds - 1), 1000)
+    return () => window.clearTimeout(timer)
+  }, [resendIn])
+
+  async function resend() {
+    setResendNote(null)
+    setResendIn(60)
+    const { error: resendError } = await getBrowserClient().auth.resend({
+      type: 'signup',
+      email: email.trim(),
+      options: { emailRedirectTo: signupRedirect(window.location.origin, handle) },
+    })
+    setResendNote(
+      resendError ? friendlyAuthError(resendError, 'Could not send the email.') : 'Sent. Check your inbox and spam folder.',
+    )
+  }
 
   function validate(): FieldErrors {
     const next: FieldErrors = {}
@@ -121,6 +144,7 @@ export function SignupForm() {
     try {
       const player = await lookupPlayer({ data: { username } })
       const handle = normalizeUsername(player.username)
+      setHandle(handle)
       const supabase = getBrowserClient()
       const { data, error: authError } = await supabase.auth.signUp({
         email: email.trim(),
@@ -130,21 +154,26 @@ export function SignupForm() {
             full_name: name.trim(),
             chess_com_username: handle,
           },
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(
-            `/analyze/${handle}`,
-          )}`,
+          emailRedirectTo: signupRedirect(window.location.origin, handle),
         },
       })
       if (authError) throw authError
+      // For an email that already has an account, Supabase answers as if it worked but sends
+      // nothing. The empty identities list is the tell.
+      if (data.user && data.user.identities?.length === 0) {
+        setFieldErrors({ email: 'That email already has an account. Log in instead.' })
+        return
+      }
       if (!data.session) {
         setNeedsEmail(true)
+        setResendIn(60)
         return
       }
       await linkChessUsername(handle)
       await refreshProfile()
       await navigate({ to: '/analyze/$username', params: { username: handle } })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not create the account')
+      setError(friendlyAuthError(err, 'Could not create the account'))
     } finally {
       setPending(false)
     }
@@ -152,9 +181,25 @@ export function SignupForm() {
 
   if (needsEmail) {
     return (
-      <p className="text-sm text-muted" role="status">
-        Check {email.trim()} to confirm the account, then come back and log in.
-      </p>
+      <div role="status">
+        <h2 className="font-display text-2xl uppercase leading-none text-ink">Check your email</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          We sent a link to <span className="text-ink">{email.trim()}</span>. Open it on this device, in
+          this browser, and your games start importing.
+        </p>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          Opened it somewhere else? Your account is still confirmed. Come back here and log in.
+        </p>
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+          <Button type="button" variant="secondary" disabled={resendIn > 0} onClick={() => void resend()}>
+            {resendIn > 0 ? `Send again in ${resendIn}s` : 'Send the email again'}
+          </Button>
+          <ButtonLink to="/login" variant="quiet">
+            Log in
+          </ButtonLink>
+        </div>
+        {resendNote ? <p className="mt-3 text-sm text-muted">{resendNote}</p> : null}
+      </div>
     )
   }
 
