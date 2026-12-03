@@ -33,5 +33,6 @@ File routes in `src/routes/`. `$username` = Chess.com handle.
 | `/endgames/$username` | `endgames.$username.tsx` | Redirect → Results endgames |
 | `/openings/$username` | `openings.$username.tsx` | Redirect → Results openings |
 | `/api/sync-user` | `api/sync-user.ts` | `Authorization: Bearer CRON_SECRET` |
+| `/api/weekly-report` | `api/weekly-report.ts` | `Authorization: Bearer CRON_SECRET`. Mondays 15:00 UTC. Posts `CLUB_USERNAMES`' last 7 days to `DISCORD_WEBHOOK_URL`; `?dry=1` returns the messages. Logic in `src/lib/weeklyReport.ts` |
 
 AppShell nav: Results, Train, Review. Train is one item for `/train`, `/drill`, `/puzzles`, `/trainer`, `/roadmap` and `/positions` (`TRAIN_ROUTES` in `AppShell.tsx`) and is marked active on all of them. Owner-only Sync when `profile.chess_com_username === route username`.

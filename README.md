@@ -63,6 +63,10 @@ Board games: `/import/<you>` (owner only, linked from Sync) reads PGN files from
 PGN, asks which side you played, analyses them in the browser and stores them with `time_class = 'otb'`
 and a `game_link` starting `otb:`. They count in Results and Drill like Chess.com games.
 
+Club report: every Monday a cron posts each club player's week to Discord: games played (board games
+counted), where they leaked, and a link to drill exactly that. Set `CLUB_USERNAMES` and
+`DISCORD_WEBHOOK_URL` in Vercel to turn it on; `/api/weekly-report?dry=1` shows the message first.
+
 ## Setup
 
 1. Copy `.env.example` to `.env.local`.

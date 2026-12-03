@@ -16,6 +16,7 @@ import { Route as ReviewRouteImport } from './routes/review'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AnalyzeUsernameRouteImport } from './routes/analyze.$username'
 import { Route as ApiSyncUserRouteImport } from './routes/api/sync-user'
+import { Route as ApiWeeklyReportRouteImport } from './routes/api/weekly-report'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as DrillUsernameRouteImport } from './routes/drill.$username'
 import { Route as EndgamesUsernameRouteImport } from './routes/endgames.$username'
@@ -68,6 +69,11 @@ const AnalyzeUsernameRoute = AnalyzeUsernameRouteImport.update({
 const ApiSyncUserRoute = ApiSyncUserRouteImport.update({
   id: '/api/sync-user',
   path: '/api/sync-user',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWeeklyReportRoute = ApiWeeklyReportRouteImport.update({
+  id: '/api/weekly-report',
+  path: '/api/weekly-report',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/analyze/$username': typeof AnalyzeUsernameRoute
   '/api/sync-user': typeof ApiSyncUserRoute
+  '/api/weekly-report': typeof ApiWeeklyReportRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/drill/$username': typeof DrillUsernameRoute
   '/endgames/$username': typeof EndgamesUsernameRoute
@@ -195,6 +202,7 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/analyze/$username': typeof AnalyzeUsernameRoute
   '/api/sync-user': typeof ApiSyncUserRoute
+  '/api/weekly-report': typeof ApiWeeklyReportRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/drill/$username': typeof DrillUsernameRoute
   '/endgames/$username': typeof EndgamesUsernameRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/analyze/$username': typeof AnalyzeUsernameRoute
   '/api/sync-user': typeof ApiSyncUserRoute
+  '/api/weekly-report': typeof ApiWeeklyReportRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/drill/$username': typeof DrillUsernameRoute
   '/endgames/$username': typeof EndgamesUsernameRoute
@@ -251,6 +260,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/analyze/$username'
     | '/api/sync-user'
+    | '/api/weekly-report'
     | '/auth/callback'
     | '/drill/$username'
     | '/endgames/$username'
@@ -277,6 +287,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/analyze/$username'
     | '/api/sync-user'
+    | '/api/weekly-report'
     | '/auth/callback'
     | '/drill/$username'
     | '/endgames/$username'
@@ -303,6 +314,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/analyze/$username'
     | '/api/sync-user'
+    | '/api/weekly-report'
     | '/auth/callback'
     | '/drill/$username'
     | '/endgames/$username'
@@ -331,6 +343,7 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   AnalyzeUsernameRoute: typeof AnalyzeUsernameRoute
   ApiSyncUserRoute: typeof ApiSyncUserRoute
+  ApiWeeklyReportRoute: typeof ApiWeeklyReportRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   DrillUsernameRoute: typeof DrillUsernameRoute
   EndgamesUsernameRoute: typeof EndgamesUsernameRoute
@@ -394,6 +407,13 @@ declare module '@tanstack/react-router' {
       path: '/api/sync-user'
       fullPath: '/api/sync-user'
       preLoaderRoute: typeof ApiSyncUserRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/weekly-report': {
+      id: '/api/weekly-report'
+      path: '/api/weekly-report'
+      fullPath: '/api/weekly-report'
+      preLoaderRoute: typeof ApiWeeklyReportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
@@ -564,6 +584,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   AnalyzeUsernameRoute: AnalyzeUsernameRoute,
   ApiSyncUserRoute: ApiSyncUserRoute,
+  ApiWeeklyReportRoute: ApiWeeklyReportRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   DrillUsernameRoute: DrillUsernameRoute,
   EndgamesUsernameRoute: EndgamesUsernameRoute,
