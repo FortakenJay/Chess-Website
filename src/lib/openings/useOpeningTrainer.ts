@@ -637,6 +637,8 @@ export function useOpeningTrainer(username: string) {
     openingOptions,
     knownOpenings,
     newOpenings,
+    /** True until the player's games arrive: "known" is only half-known before that. */
+    gamesLoading: player.isPending,
     selectedOpeningId,
     selectedMode,
     trueTag,

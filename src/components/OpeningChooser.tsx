@@ -500,6 +500,7 @@ function FamilyCard({
 
 export function OpeningChooser({
   known,
+  gamesLoading = false,
   catalog,
   downloading,
   downloadingKey,
@@ -511,6 +512,8 @@ export function OpeningChooser({
   onImportStudy,
 }: {
   known: OpeningTrainingOption[]
+  /** The player's games are still on their way, so an empty list is not yet an answer. */
+  gamesLoading?: boolean
   catalog: OpeningTrainingOption[]
   downloading: boolean
   downloadingKey: string | null
@@ -677,7 +680,12 @@ export function OpeningChooser({
           ))}
         </OpeningGroup>
       ) : null}
-      {track === 'theory' && sideKnown.length === 0 ? (
+      {track === 'theory' && sideKnown.length === 0 && gamesLoading ? (
+        <p role="status" className="mt-5 font-mono text-sm text-muted">
+          Reading your games…
+        </p>
+      ) : null}
+      {track === 'theory' && sideKnown.length === 0 && !gamesLoading ? (
         <p className="mt-5 text-sm text-muted">
           No {color === 'w' ? 'White' : 'Black'} lines from your games yet. Open “A new opening”
           to add one, then it is drilled here from your leaks.

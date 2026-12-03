@@ -64,6 +64,7 @@ function TrainerStudio({
         <OpeningChooser
           track={module}
           known={trainer.knownOpenings}
+          gamesLoading={trainer.gamesLoading}
           catalog={trainer.openingOptions}
           downloading={trainer.downloading}
           downloadingKey={trainer.downloadingKey}
