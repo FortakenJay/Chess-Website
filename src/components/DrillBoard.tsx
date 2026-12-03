@@ -75,7 +75,10 @@ export function DrillBoard({
   const adhoc = !position || position.id.startsWith('adhoc') || !position.san
   const displayFen = analyzing ? explore.fen : fen
   const sideToMove = displayFen.split(' ')[1] === 'b' ? 'Black' : 'White'
-  const orientation = sideToMove === 'Black' ? 'black' : 'white'
+  // Face the side being drilled, from the position as it was. Following the shown position
+  // flipped the board after every move and while exploring the engine's line.
+  const drilledSide = (position?.fen_before ?? displayFen).split(' ')[1] === 'b' ? 'black' : 'white'
+  const orientation = drilledSide
 
   if (!position) {
     return <p className="text-sm text-muted">No positions in this set.</p>
@@ -322,11 +325,16 @@ export function DrillBoard({
             </div>
           ) : null}
         </Panel>
-        <div className="mt-auto grid shrink-0 grid-cols-2 gap-2">
+        <div className="grid shrink-0 grid-cols-2 gap-2">
           <Button variant="ghost" className="w-full" onClick={retry} disabled={!reveal}>
             Try again
           </Button>
-          <Button className="w-full" onClick={next} disabled={!reveal || positions.length < 2}>
+          <Button
+            variant={reveal ? 'primary' : 'secondary'}
+            className="w-full"
+            onClick={next}
+            disabled={!reveal || positions.length < 2}
+          >
             Next position
           </Button>
         </div>

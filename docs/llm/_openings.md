@@ -8,7 +8,7 @@ tags:
 
 Job: repertoire recall + ideas; pawn-structure lab; on-demand evidence-backed courses.
 
-Owns: `src/lib/openings/**`, `OpeningTrainer.tsx`, `OpeningChooser.tsx`, `OpeningLesson.tsx`, `PawnStructureLab.tsx`, `trainer.$username.tsx`, tables `openings` `opening_nodes` `node_progress` `structure_targets` `opening_generation_jobs` `opening_explorer_cache` `opening_packs`.
+Owns: `src/lib/openings/**`, `OpeningTrainer.tsx`, `OpeningChooser.tsx`, `OpeningLesson.tsx`, `PawnStructureLab.tsx` (rendered on the Study page), `trainer.$username.tsx`, tables `openings` `opening_nodes` `node_progress` `structure_targets` `opening_generation_jobs` `opening_explorer_cache` `opening_packs`.
 
 Provenance:
 - PGN/ECO → moves
@@ -23,7 +23,7 @@ MUST: `due_at` from `min(recall_ease, understanding_ease)`.
 MUST: reason-tag enum; prophylaxis/breaks/squares need concrete targets (`validate.ts`).
 MUST: generated commentary fails validation if a named square is off-board, an attack/defense is false, a blocked pawn break is taught as currently legal, stats are unattributed, or the stored FEN does not match the move.
 MUST: session 8 recall, MCQ on first 5 (`session.ts`); Learn-track **master** walks 12 / 8 in ply+frequency order.
-MUST: chooser = **Theory** (played lines, ranked by volume-weighted WR leak then dual-score; weak-spot / start-from-zero) vs **Learn** (named line, lesson, then memory). Learn may banner “your X scores badly → learn Z” from game WR, never from invented evals. Color first; else ECO search + client `openingFromDownloadHit`; PGN/Study import merges by FEN into personal openings. Trainer also doorways **Foundations** (roadmap) and **Endgames** (leaked endings + convert vs depth-10 engine on study FENs) plus existing structures lab.
+MUST: chooser = **Theory** (played lines, ranked by volume-weighted WR leak then dual-score; weak-spot / start-from-zero) vs **Learn** (named line, lesson, then memory). Learn may banner “your X scores badly → learn Z” from game WR, never from invented evals. Color first; else ECO search + client `openingFromDownloadHit`; PGN/Study import merges by FEN into personal openings. The trainer is openings only: two tabs, **Your openings** (`theory`) and **A new opening** (`learn`). Your own openings come first; the side essay is folded away under them. Foundations, Endgames and Structures moved to the Study page (`/roadmap/$username`, see `_roadmap.md`); old trainer links redirect there.
 MUST: foundations/new download/master → `lesson` phase; weak-spot → skip lesson.
 MUST: if seed card matches name/ECO/side, use authored card not stub.
 MUST: download busy = `downloadingKey === openingHitKey(hit)`, not a global label.

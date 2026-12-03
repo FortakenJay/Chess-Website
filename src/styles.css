@@ -235,11 +235,21 @@ select:disabled {
   cursor: not-allowed;
 }
 
+/* In the base layer, so a button's own font classes (font-mono text-xs) win over this reset.
+ * Unlayered, it made every <Button> render in 16px sans while the same ButtonLink was mono. */
+@layer base {
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
 input,
 button,
 select,
 textarea {
-  font: inherit;
   touch-action: manipulation;
 }
 

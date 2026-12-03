@@ -196,7 +196,7 @@ function TopicSheet({
             {study && !study.pawnsOnly && convertibleStudy(node.id) ? (
               <PracticeLink
                 username={username}
-                href={{ to: '/trainer/$username', search: { tab: 'endgames', study: node.id } }}
+                href={{ to: '/roadmap/$username', search: { tab: 'endgames', study: node.id } }}
                 variant="primary"
               >
                 Convert vs engine

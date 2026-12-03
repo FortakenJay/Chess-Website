@@ -46,14 +46,14 @@ function TrainPage() {
             Solve puzzles
           </ButtonLink>
         </Mode>
-        <Mode kicker="Openings" title="Opening trainer" body="Drill the lines you already play, or learn a new one.">
+        <Mode kicker="Openings" title="Openings" body="Recall the lines you already play, or learn a new one.">
           <ButtonLink variant="secondary" className="w-full sm:w-auto" to="/trainer/$username" params={params}>
             Train openings
           </ButtonLink>
         </Mode>
-        <Mode kicker="Study" title="Roadmap" body="Topics and pawn structures to study, in order.">
+        <Mode kicker="Study" title="Study" body="The roadmap, endgame technique and pawn structures.">
           <ButtonLink variant="secondary" className="w-full sm:w-auto" to="/roadmap/$username" params={params}>
-            Open roadmap
+            Open study
           </ButtonLink>
         </Mode>
         <Mode kicker="Browse" title="All positions" body="Every flagged move in one table, with filters.">

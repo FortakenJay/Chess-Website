@@ -21,7 +21,7 @@ Named chess topics with real study positions. Playing games does **not** mark a 
 ```mermaid
 flowchart LR
   Topic[Roadmap node] --> Study[study position FEN]
-  Topic --> Lab["trainer?tab=structures"]
+  Topic --> Lab["roadmap?tab=structures"]
   Topic -.->|forbidden| Empty[empty opening chooser]
   Games[played games] -.->|does not complete| Topic
 ```

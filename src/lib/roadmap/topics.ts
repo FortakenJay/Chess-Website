@@ -2,7 +2,8 @@ import type { EndgameType, Motif, Phase } from '@/lib/analysis/types'
 import type { StructureId } from '@/lib/openings/structures'
 
 export type RoadmapHref =
-  | { to: '/trainer/$username'; search?: { tab?: 'theory' | 'learn' | 'foundations' | 'endgames' | 'structures' | 'openings'; structure?: string; study?: string } }
+  | { to: '/trainer/$username'; search?: { tab?: 'theory' | 'learn' } }
+  | { to: '/roadmap/$username'; search: { tab?: 'endgames' | 'structures'; structure?: string; study?: string } }
   | { to: '/puzzles/$username' }
   | { to: '/positions/$username' }
   | {
@@ -71,7 +72,7 @@ function trainer(label = 'Open the trainer'): RoadmapItem {
 }
 
 function lab(structure: StructureId, label = 'Open this structure'): RoadmapItem {
-  return { label, href: { to: '/trainer/$username', search: { tab: 'structures', structure } } }
+  return { label, href: { to: '/roadmap/$username', search: { tab: 'structures', structure } } }
 }
 
 function endgameLeaks(type: EndgameType, label: string): RoadmapItem {

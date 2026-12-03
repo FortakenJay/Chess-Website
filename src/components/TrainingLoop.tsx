@@ -18,7 +18,7 @@ export function StepCta({
       </ButtonLink>
     )
   }
-  if (action.to === '/trainer/$username') {
+  if (action.to === '/trainer/$username' || action.to === '/roadmap/$username') {
     return (
       <ButtonLink variant={variant} className="w-full sm:w-auto" to={action.to} params={params} search={action.search}>
         {action.label}

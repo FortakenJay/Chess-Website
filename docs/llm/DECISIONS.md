@@ -120,3 +120,13 @@ Compressed ADRs. `⚠️` = implemented, no written product why. Full prose: `do
 - CSS 3D parallax, no scroll listeners.
 - Italian leaks hero; live widgets not screenshots.
 - Phone-first, 44px, FittedBoardFrame, scrolling nav, no roadmap auto-complete.
+
+## 2026-12-02 · Five trainer tabs become two pages
+
+The opening trainer had five tabs: Theory, Learn, Foundations, Endgames, Structures. Only the first
+two are openings; Foundations was a link to the roadmap, and the roadmap already linked into
+Structures and Endgames. Now `/trainer` holds openings (Your openings, A new opening) and
+`/roadmap` is the Study page (Roadmap, Endgames, Structures). Old `?tab=` links redirect in
+`trainer.$username.tsx` `beforeLoad`. Same change: the `font: inherit` reset moved into
+`@layer base` (unlayered, it beat every button's own font classes, so `<Button>` and `ButtonLink`
+looked different), Results' period became a select, and the drill board faces the drilled side.

@@ -2,18 +2,13 @@ import { useState } from 'react'
 import { Chess } from 'chess.js'
 import { Chessboard } from 'react-chessboard'
 import { PlaySplit } from '@/components/FittedBoardFrame'
-import { EndgameConvert } from '@/components/EndgameConvert'
 import { OpeningChooser } from '@/components/OpeningChooser'
 import { OpeningLesson } from '@/components/OpeningLesson'
-import { PawnStructureLab } from '@/components/PawnStructureLab'
 import {
-  ActionRow,
   Button,
   ButtonLink,
-  Callout,
   EmptyState,
   ErrorText,
-  Kicker,
   Panel,
   SegmentedControl,
 } from '@/components/ui'
@@ -22,145 +17,19 @@ import { legalMoveStyles, nextSelectedSquare } from '@/lib/legalMoves'
 import type { SessionStartMode } from '@/lib/openings/session'
 import { REASON_TAG_LABEL } from '@/lib/openings/tags'
 import { humanOpeningLabel } from '@/lib/openings/nicknames'
-import { usePlayerData } from '@/lib/queries'
-import { ROADMAP_TRACKS, roadmapNodeById } from '@/lib/roadmap/topics'
-import { convertibleStudy } from '@/lib/roadmap/study'
 import { useSessionTitle } from '@/lib/useDocumentTitle'
 import type { useOpeningTrainer } from '@/lib/openings/useOpeningTrainer'
 
-export type TrainerTab = 'theory' | 'learn' | 'foundations' | 'endgames' | 'structures'
+/** Openings only. Foundations, Endgames and Structures live on the Study page (/roadmap). */
+export type TrainerTab = 'theory' | 'learn'
 
 const TRAINER_TABS: Array<{ value: TrainerTab; label: string }> = [
-  { value: 'theory', label: 'Theory' },
-  { value: 'learn', label: 'Learn' },
-  { value: 'foundations', label: 'Foundations' },
-  { value: 'endgames', label: 'Endgames' },
-  { value: 'structures', label: 'Structures' },
+  { value: 'theory', label: 'Your openings' },
+  { value: 'learn', label: 'A new opening' },
 ]
 
 export function parseTrainerTab(tab?: string): TrainerTab {
-  if (tab === 'learn' || tab === 'foundations' || tab === 'endgames' || tab === 'structures') return tab
-  return 'theory'
-}
-
-function FoundationsPanel({ username }: { username: string }) {
-  const tracks = ROADMAP_TRACKS.filter((track) => track.id !== 'endgames')
-  return (
-    <div className="pb-4">
-      <Callout>
-        <Kicker tone="accent">Foundations</Kicker>
-        <h2 className="mt-3 max-w-[16ch] font-display text-4xl uppercase leading-[0.92] text-ink sm:text-5xl">
-          Principles before lines
-        </h2>
-        <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-          Tactics, named openings, and structures. Playing a game does not mark a node done — you
-          do. This is the same roadmap, not a second curriculum.
-        </p>
-        <ButtonLink className="mt-6 w-full sm:w-auto" to="/roadmap/$username" params={{ username }}>
-          Open the roadmap
-        </ButtonLink>
-      </Callout>
-      <ul className="mt-5 divide-y divide-line border border-line">
-        {tracks.map((track) => (
-          <li key={track.id} className="px-4 py-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-              {track.kicker}
-            </p>
-            <p className="mt-1 font-medium text-ink">{track.name}</p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
-              {track.nodes.length} topics
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-function EndgamesPanel({
-  username,
-  studyId,
-  onStudyChange,
-}: {
-  username: string
-  studyId?: string
-  onStudyChange?: (study?: string) => void
-}) {
-  const player = usePlayerData(username)
-  const leaked = (player.data?.positions ?? []).filter((row) => row.phase === 'endgame')
-  const track = ROADMAP_TRACKS.find((row) => row.id === 'endgames')
-  const converting = studyId ? convertibleStudy(studyId) : null
-  const convertingTitle = studyId ? (roadmapNodeById(studyId)?.title ?? converting?.task) : null
-
-  if (converting) {
-    return (
-      <EndgameConvert
-        fen={converting.fen}
-        title={convertingTitle ?? converting.task}
-        onExit={() => onStudyChange?.(undefined)}
-      />
-    )
-  }
-
-  return (
-    <div className="pb-4">
-      <Callout>
-        <Kicker tone="accent">Endgames</Kicker>
-        <h2 className="mt-3 max-w-[16ch] font-display text-4xl uppercase leading-[0.92] text-ink sm:text-5xl">
-          Convert what you leak
-        </h2>
-        <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-          Your flagged endings first. Then convert the technique positions against a club-strength
-          engine (depth 10 — not library analysis). Playing a game still does not mark a node done.
-        </p>
-        <ActionRow className="mt-6">
-          <ButtonLink
-            to="/drill/$username"
-            params={{ username }}
-            search={{ phase: 'endgame', order: 'worst' }}
-          >
-            Drill these ({leaked.length})
-          </ButtonLink>
-          <ButtonLink
-            variant="secondary"
-            to="/results/$username/endgames"
-            params={{ username }}
-          >
-            Results
-          </ButtonLink>
-        </ActionRow>
-      </Callout>
-      {track ? (
-        <ul className="mt-5 divide-y divide-line border border-line">
-          {track.nodes.map((node) => {
-            const playable = convertibleStudy(node.id)
-            return (
-              <li key={node.id} className="px-4 py-3">
-                <p className="font-medium text-ink">{node.title}</p>
-                <p className="mt-1 text-sm leading-5 text-muted">{node.why}</p>
-                <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                  {playable ? (
-                    <Button className="w-full sm:w-auto" onClick={() => onStudyChange?.(node.id)}>
-                      Convert vs engine
-                    </Button>
-                  ) : null}
-                  <ButtonLink
-                    variant={playable ? 'secondary' : 'primary'}
-                    className="w-full sm:w-auto"
-                    to="/roadmap/$username"
-                    params={{ username }}
-                    search={{ node: node.id }}
-                  >
-                    Open the topic
-                  </ButtonLink>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-      ) : null}
-    </div>
-  )
+  return tab === 'learn' ? 'learn' : 'theory'
 }
 
 function TrainerStudio({
@@ -168,69 +37,42 @@ function TrainerStudio({
   trainer,
   onStart,
   tab,
-  structure,
-  study,
   onTabChange,
-  onStudyChange,
 }: {
   username: string
   trainer: ReturnType<typeof useOpeningTrainer>
   onStart: (openingId: string, mode: SessionStartMode) => void
   tab?: string
-  structure?: string
-  study?: string
   onTabChange?: (tab: TrainerTab) => void
-  onStudyChange?: (study?: string) => void
 }) {
   const module = parseTrainerTab(tab)
-  const converting = module === 'endgames' && Boolean(study)
   useSessionTitle({
-    page:
-      converting
-        ? 'Convert'
-        : module === 'learn'
-          ? 'Learn'
-          : module === 'foundations'
-            ? 'Foundations'
-            : module === 'endgames'
-              ? 'Endgames'
-              : module === 'structures'
-                ? 'Structures'
-                : 'Theory',
+    page: module === 'learn' ? 'Learn' : 'Theory',
     library: username,
     enabled: true,
   })
   return (
-    <div className={converting ? 'lg:min-h-0 lg:h-full lg:overflow-hidden' : undefined}>
-      {converting ? null : (
-        <SegmentedControl
-          label="Trainer module"
-          value={module}
-          onChange={(next) => onTabChange?.(next)}
-          className="mt-0 sm:mt-0"
-          options={TRAINER_TABS}
+    <div>
+      <SegmentedControl
+        label="Openings"
+        value={module}
+        onChange={(next) => onTabChange?.(next)}
+        className="mt-0 sm:mt-0"
+        options={TRAINER_TABS}
+      />
+      <div className="mt-5">
+        <OpeningChooser
+          track={module}
+          known={trainer.knownOpenings}
+          catalog={trainer.openingOptions}
+          downloading={trainer.downloading}
+          downloadingKey={trainer.downloadingKey}
+          downloadError={trainer.downloadError}
+          onStart={onStart}
+          onDownload={(hit, side) => void trainer.downloadOpening(hit, side)}
+          onImportPgn={(pgn, side) => void trainer.importOpeningPgn(pgn, side)}
+          onImportStudy={(url, side) => void trainer.importLichessStudy(url, side)}
         />
-      )}
-      <div className={converting ? 'h-full min-h-0' : 'mt-5'}>
-        {module === 'theory' || module === 'learn' ? (
-          <OpeningChooser
-            track={module}
-            known={trainer.knownOpenings}
-            catalog={trainer.openingOptions}
-            downloading={trainer.downloading}
-            downloadingKey={trainer.downloadingKey}
-            downloadError={trainer.downloadError}
-            onStart={onStart}
-            onDownload={(hit, side) => void trainer.downloadOpening(hit, side)}
-            onImportPgn={(pgn, side) => void trainer.importOpeningPgn(pgn, side)}
-            onImportStudy={(url, side) => void trainer.importLichessStudy(url, side)}
-          />
-        ) : null}
-        {module === 'foundations' ? <FoundationsPanel username={username} /> : null}
-        {module === 'endgames' ? (
-          <EndgamesPanel username={username} studyId={study} onStudyChange={onStudyChange} />
-        ) : null}
-        {module === 'structures' ? <PawnStructureLab username={username} initialId={structure} /> : null}
       </div>
     </div>
   )
@@ -240,18 +82,12 @@ export function OpeningTrainer({
   trainer,
   username,
   tab,
-  structure,
-  study,
   onTabChange,
-  onStudyChange,
 }: {
   trainer: ReturnType<typeof useOpeningTrainer>
   username: string
   tab?: string
-  structure?: string
-  study?: string
   onTabChange?: (tab: TrainerTab) => void
-  onStudyChange?: (study?: string) => void
 }) {
   const [selectedSquare, setSelectedSquare] = useState<string | null>(null)
   const [playedFen, setPlayedFen] = useState<string | null>(null)
@@ -344,10 +180,7 @@ export function OpeningTrainer({
         username={username}
         trainer={trainer}
         tab={tab}
-        structure={structure}
-        study={study}
         onTabChange={onTabChange}
-        onStudyChange={onStudyChange}
         onStart={(openingId, mode) => {
           resetItemState()
           if (mode === 'foundations' || mode === 'master') trainer.startLesson(openingId, mode)
@@ -413,7 +246,7 @@ export function OpeningTrainer({
               {trainer.structureLabId ? (
                 <ButtonLink
                   variant="secondary"
-                  to="/trainer/$username"
+                  to="/roadmap/$username"
                   params={{ username }}
                   search={{ tab: 'structures', structure: trainer.structureLabId }}
                 >

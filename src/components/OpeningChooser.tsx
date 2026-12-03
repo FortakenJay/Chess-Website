@@ -592,69 +592,26 @@ export function OpeningChooser({
         />
       </div>
 
-      <Callout className="mt-5">
-        <Kicker tone="accent">{color === 'w' ? 'As White' : 'As Black'}</Kicker>
-        {track === 'learn' ? (
-          <>
-            <h2 className="mt-3 max-w-[18ch] font-display text-4xl uppercase leading-[0.92] text-ink sm:text-5xl">
-              Learn a line people actually play
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-              Pick a named opening. Walk the mainline, then the replies you will see at your
-              rating. After the lesson, master it from memory — not a 150ms engine flip.
-            </p>
-          </>
-        ) : (
-          <>
-            <h2 className="mt-3 max-w-[16ch] font-display text-4xl uppercase leading-[0.92] text-ink sm:text-5xl">
-              {lesson.headline}
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">{lesson.body}</p>
-          </>
-        )}
-        {track === 'learn' ? (
-          <ul className="mt-5 grid gap-3 md:grid-cols-2">
-            <li className="border border-line bg-canvas px-4 py-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
-                Frequency first
-              </p>
-              <p className="mt-2 text-sm leading-6 text-muted">
-                Sidelines unlock by how often humans play them, not by engine encyclopedias.
-              </p>
-            </li>
-            <li className="border border-line bg-canvas px-4 py-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
-                Then from memory
-              </p>
-              <p className="mt-2 text-sm leading-6 text-muted">
-                Play the line from move one. Reasons stay on the card — we do not drill
-                explorer-only noise.
-              </p>
-            </li>
-          </ul>
-        ) : (
-          <ul className="mt-5 grid gap-3 md:grid-cols-2">
-            {lesson.points.map((point) => (
-              <li key={point.title} className="border border-line bg-canvas px-4 py-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
-                  {point.title}
-                </p>
-                <p className="mt-2 text-sm leading-6 text-muted">{point.body}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-        {track === 'learn' ? (
-          <Button className="mt-6 w-full sm:w-auto" onClick={() => askFor()}>
+      {track === 'learn' ? (
+        <Callout className="mt-5">
+          <Kicker tone="accent">{color === 'w' ? 'As White' : 'As Black'}</Kicker>
+          <h2 className="mt-3 max-w-[22ch] font-display text-3xl uppercase leading-[0.95] text-ink sm:text-4xl">
+            Learn a line people actually play
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+            Pick a named opening. Walk the mainline, then the replies you will meet at your rating,
+            most common first. Then play it from memory.
+          </p>
+          <Button variant="primary" className="mt-5 w-full sm:w-auto" onClick={() => askFor()}>
             Choose an opening
           </Button>
-        ) : null}
-      </Callout>
+        </Callout>
+      ) : null}
 
       {track === 'learn' && learnInstead ? (
         <Callout className="mt-5">
           <Kicker tone="accent">From your games</Kicker>
-          <h2 className="mt-3 max-w-[20ch] font-display text-3xl uppercase leading-[0.92] text-ink sm:text-4xl">
+          <h2 className="mt-3 max-w-[32ch] font-display text-2xl uppercase leading-[1] text-ink sm:text-3xl">
             Your {learnInstead.opening.name} scores {learnInstead.opening.winPct}% over{' '}
             {learnInstead.opening.gamesPlayed} games
           </h2>
@@ -684,14 +641,12 @@ export function OpeningChooser({
             </div>
           </section>
 
-          <section className="mt-5">
-            <div className="border-b border-line pb-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted">The center</p>
-              <h2 className="mt-1 font-display text-2xl uppercase leading-none text-ink">
-                What the pawns are doing
-              </h2>
-            </div>
-            <ul className="mt-4 divide-y divide-line border border-line">
+          <details className="group mt-6 border border-line bg-surface">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-muted hover:text-ink">
+              <span>The center · what the pawns are doing</span>
+              <span aria-hidden className="transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <ul className="divide-y divide-line border-t border-line">
               {CENTER_LESSONS.map((center) => (
                 <li key={center.id} className="px-4 py-4">
                   <p className="font-medium text-ink">{center.name}</p>
@@ -702,7 +657,7 @@ export function OpeningChooser({
                 </li>
               ))}
             </ul>
-          </section>
+          </details>
         </>
       ) : null}
 
@@ -724,9 +679,32 @@ export function OpeningChooser({
       ) : null}
       {track === 'theory' && sideKnown.length === 0 ? (
         <p className="mt-5 text-sm text-muted">
-          No annotated {color === 'w' ? 'White' : 'Black'} lines from your games yet. Open Learn
-          to download a line, then theory drills it from your leaks.
+          No {color === 'w' ? 'White' : 'Black'} lines from your games yet. Open “A new opening”
+          to add one, then it is drilled here from your leaks.
         </p>
+      ) : null}
+      {track === 'theory' ? (
+        <details className="group mt-6 border border-line bg-surface">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-muted hover:text-ink">
+            <span>
+              {color === 'w' ? 'As White' : 'As Black'} · {lesson.headline}
+            </span>
+            <span aria-hidden className="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <div className="border-t border-line px-4 pb-5 pt-4">
+            <p className="max-w-2xl text-sm leading-6 text-muted">{lesson.body}</p>
+            <ul className="mt-4 grid gap-3 md:grid-cols-2">
+              {lesson.points.map((point) => (
+                <li key={point.title} className="border border-line bg-canvas px-4 py-3">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
+                    {point.title}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-muted">{point.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
       ) : null}
       {track === 'learn' && sideCatalog.length > 0 ? (
         <OpeningGroup

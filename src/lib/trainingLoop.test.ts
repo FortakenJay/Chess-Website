@@ -64,6 +64,6 @@ describe('trainingLoop', () => {
     expect(steps.map((step) => step.id)).toEqual(['drill', 'opening', 'puzzles', 'endgame', 'review'])
     expect(steps[0]?.primary.search).toEqual({ order: 'worst' })
     expect(steps[1]?.primary.search).toEqual({ tab: 'learn' })
-    expect(steps[1]?.secondary?.search).toEqual({ tab: 'foundations' })
+    expect(steps[1]?.secondary?.to).toBe('/roadmap/$username')
   })
 })

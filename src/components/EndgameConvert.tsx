@@ -149,7 +149,7 @@ export function EndgameConvert({
               {ENGINE_DISPLAY_NAME} · depth {HUMAN_LIKE_BUDGET.value} · not library analysis
             </p>
           </Panel>
-          <div className="mt-auto grid shrink-0 grid-cols-2 gap-2">
+          <div className="grid shrink-0 grid-cols-2 gap-2">
             <Button
               variant="ghost"
               className="w-full"

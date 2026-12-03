@@ -15,10 +15,10 @@ export type LoopPosition = {
 
 export type LoopLink =
   | { to: '/drill/$username'; search: { phase?: Phase; motif?: Motif; order: 'worst' } }
-  | { to: '/trainer/$username'; search: { tab: 'theory' | 'learn' | 'endgames' | 'foundations' } }
+  | { to: '/trainer/$username'; search: { tab: 'theory' | 'learn' } }
+  | { to: '/roadmap/$username'; search: { tab?: 'endgames' } }
   | { to: '/puzzles/$username' }
   | { to: '/review/$username' }
-  | { to: '/roadmap/$username' }
 
 export type LoopAction = LoopLink & { label: string }
 
@@ -156,9 +156,9 @@ export function trainingLoop(input: {
         search: { tab: 'learn' },
       },
       secondary: {
-        label: 'Foundations first',
-        to: '/trainer/$username',
-        search: { tab: 'foundations' },
+        label: 'Start with the roadmap',
+        to: '/roadmap/$username',
+        search: {},
       },
     })
   }
@@ -184,10 +184,10 @@ export function trainingLoop(input: {
           to: '/drill/$username',
           search: { phase: 'endgame', order: 'worst' },
         }
-      : { label: 'Convert vs engine', to: '/trainer/$username', search: { tab: 'endgames' } },
+      : { label: 'Convert vs engine', to: '/roadmap/$username', search: { tab: 'endgames' } },
     secondary: endgameFlags
-      ? { label: 'Convert vs engine', to: '/trainer/$username', search: { tab: 'endgames' } }
-      : { label: 'Open the roadmap', to: '/roadmap/$username' },
+      ? { label: 'Convert vs engine', to: '/roadmap/$username', search: { tab: 'endgames' } }
+      : { label: 'Open the roadmap', to: '/roadmap/$username', search: {} },
   })
 
   steps.push({

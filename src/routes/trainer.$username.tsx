@@ -1,71 +1,66 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 import { AppShell } from '@/components/AppShell'
 import { OpeningTrainer, parseTrainerTab, type TrainerTab } from '@/components/OpeningTrainer'
 import { BoardPageSkeleton, PageHeader } from '@/components/ui'
 import { useAuth } from '@/lib/auth'
 import { useOpeningTrainer } from '@/lib/openings/useOpeningTrainer'
+import { movedTrainerTab, type StudyTab } from '@/lib/roadmap/studyTab'
 import { normalizeUsername } from '@/lib/username'
 import { playerHead } from '@/lib/pageTitle'
 
 type TrainerSearch = {
-  tab?: TrainerTab | 'openings'
+  tab?: TrainerTab
+  /** Only on old links, which beforeLoad sends to the Study page. */
+  moved?: StudyTab
   structure?: string
   study?: string
 }
 
-const HEADER: Record<TrainerTab, { title: string; description: string }> = {
-  theory: {
-    title: 'Theory',
-    description: 'Openings you already play. Weak spots skip the lesson. Dual-score keeps the weaker skill due.',
-  },
-  learn: {
-    title: 'Learn',
-    description: 'Pick a new line. Frequency-first lesson, then master it from memory.',
-  },
-  foundations: {
-    title: 'Foundations',
-    description: 'Principles before a full repertoire. Same roadmap — playing a game does not mark a node done.',
-  },
-  endgames: {
-    title: 'Endgames',
-    description:
-      'Your leaked endings, then convert technique positions vs a club-strength engine. Playing a game does not mark a node done.',
-  },
-  structures: {
-    title: 'Structures',
-    description: 'Pawn skeletons the openings become. Identity is the pawn-only FEN.',
-  },
+const DESCRIPTION: Record<TrainerTab, string> = {
+  theory: 'The lines you already play. Weak spots skip the lesson and go straight to recall.',
+  learn: 'Pick a new line. A short lesson in the order people play it, then recall it from memory.',
 }
 
 export const Route = createFileRoute('/trainer/$username')({
+  // Foundations, Endgames and Structures moved to the Study page: keep old links working.
+  beforeLoad: ({ params, search }) => {
+    if (!search.moved) return
+    throw redirect({
+      to: '/roadmap/$username',
+      params,
+      search: {
+        tab: search.moved === 'roadmap' ? undefined : search.moved,
+        structure: search.structure,
+        study: search.study,
+      },
+    })
+  },
   head: ({ params, match }) =>
-    playerHead(HEADER[parseTrainerTab(match.search.tab)].title, params.username),
+    playerHead(parseTrainerTab(match.search.tab) === 'learn' ? 'Learn' : 'Openings', params.username),
   validateSearch: (search: Record<string, unknown>): TrainerSearch => {
-    const tab = parseTrainerTab(typeof search.tab === 'string' ? search.tab : undefined)
-    return {
-      tab: search.tab === 'openings' ? 'theory' : tab,
-      structure: typeof search.structure === 'string' ? search.structure : undefined,
-      study: typeof search.study === 'string' ? search.study : undefined,
+    const moved = movedTrainerTab(search.tab)
+    if (moved) {
+      return {
+        moved,
+        structure: typeof search.structure === 'string' ? search.structure : undefined,
+        study: typeof search.study === 'string' ? search.study : undefined,
+      }
     }
+    return { tab: parseTrainerTab(typeof search.tab === 'string' ? search.tab : undefined) }
   },
   component: TrainerPage,
 })
 
 function TrainerPage() {
   const { username } = Route.useParams()
-  const { tab, structure, study } = Route.useSearch()
+  const { tab } = Route.useSearch()
   const navigate = Route.useNavigate()
   const name = normalizeUsername(username)
   const { ready } = useAuth()
   const trainer = useOpeningTrainer(name)
   const module = parseTrainerTab(tab)
-  const converting = module === 'endgames' && Boolean(study)
   const boardMode =
-    trainer.phase === 'recall' ||
-    trainer.phase === 'reason' ||
-    trainer.phase === 'lesson' ||
-    converting
-  const header = HEADER[module]
+    trainer.phase === 'recall' || trainer.phase === 'reason' || trainer.phase === 'lesson'
 
   return (
     <AppShell username={name} dense={boardMode}>
@@ -82,36 +77,18 @@ function TrainerPage() {
           {boardMode ? null : (
             <PageHeader
               className="shrink-0 pb-3"
-              title={header.title}
+              title="Openings"
               username={name}
-              description={header.description}
+              description={DESCRIPTION[module]}
             />
           )}
-          <div className={boardMode ? 'lg:min-h-0 lg:h-full lg:overflow-hidden' : 'min-w-0'}>
+          <div className={boardMode ? 'lg:min-h-0 lg:h-full lg:overflow-hidden' : 'mt-4 min-w-0'}>
             <OpeningTrainer
               trainer={trainer}
               username={name}
-              tab={tab}
-              structure={structure}
-              study={study}
+              tab={module}
               onTabChange={(next) => {
-                void navigate({
-                  search: (prev) => ({
-                    ...prev,
-                    tab: next,
-                    structure: next === 'structures' ? prev.structure : undefined,
-                    study: next === 'endgames' ? prev.study : undefined,
-                  }),
-                })
-              }}
-              onStudyChange={(next) => {
-                void navigate({
-                  search: (prev) => ({
-                    ...prev,
-                    tab: 'endgames',
-                    study: next,
-                  }),
-                })
+                void navigate({ search: { tab: next } })
               }}
             />
           </div>

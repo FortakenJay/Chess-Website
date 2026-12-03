@@ -8,11 +8,11 @@ aliases:
 
 # Openings
 
-Repertoire trainer: remember the move, then say why. The trainer is two opening tracks plus foundations, endgames, and structures — mapped from Lotus Chess onto existing routes, not a rewrite. See [[Lotus Chess]].
+Repertoire trainer: remember the move, then say why. The trainer is two opening tracks. Foundations, endgames and structures sit one door over, on the Study page (`/roadmap`) with the [[Roadmap]]. Mapped from Lotus Chess onto existing routes, not a rewrite. See [[Lotus Chess]].
 
-- **Theory** — openings you already play. Weak-spot drills skip the lesson. Dual-score scheduler.
-- **Learn** — pick a named system. Pawnbreak-shaped lesson, then a longer ply-ordered memory walk (`master`).
-- **Foundations / Endgames** — doorways into the [[Roadmap]] and leaked ending drills.
+- **Your openings** (`?tab=theory`) — openings you already play. Weak-spot drills skip the lesson. Dual-score scheduler.
+- **A new opening** (`?tab=learn`) — pick a named system. Pawnbreak-shaped lesson, then a longer ply-ordered memory walk (`master`).
+- **Study page** — Roadmap, Endgames (leaked ending drills, convert vs engine) and Structures. Until 2026-12 these were three more trainer tabs; old `/trainer?tab=` links redirect.
 
 ## Owns
 
@@ -59,4 +59,4 @@ Search: club nicknames (Dragon, Spanish, fried liver). One shared `downloadingKe
 
 ## Structures
 
-Second trainer tab. Identity is the **pawn-only FEN**. Fuzzy match must/absent pawn squares. Games tag by opening name/ECO (no stored PGN); leak FENs tag the skeleton. Roadmap deep-links `?tab=structures&structure=`.
+Structures tab of the Study page. Identity is the **pawn-only FEN**. Fuzzy match must/absent pawn squares. Games tag by opening name/ECO (no stored PGN); leak FENs tag the skeleton. Roadmap deep-links `?tab=structures&structure=`.

@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { LeakVerdict } from '@/components/LeakVerdict'
 import { NextSteps } from '@/components/TrainingLoop'
-import { EmptyState, ResultsSkeleton, SegmentedControl } from '@/components/ui'
+import { EmptyState, ResultsSkeleton, SelectField } from '@/components/ui'
 import { usePlayerData } from '@/lib/queries'
 import { useResultsModel } from '@/lib/resultsModel'
 import { defaultTimeframe, TIMEFRAME_LABEL, type Timeframe } from '@/lib/stats'
@@ -48,16 +48,18 @@ function ResultsOverview() {
   return (
     <>
       <SessionTitle page="Results" library={name} />
-      <SegmentedControl
-        label="Results timeframe"
-        value={timeframe}
-        onChange={setPicked}
-        className="mt-4 sm:mt-4"
-        options={(Object.keys(TIMEFRAME_LABEL) as Timeframe[]).map((value) => ({
-          value,
-          label: TIMEFRAME_LABEL[value],
-        }))}
-      />
+      {/* The period is a filter, not a section: a select, so it does not read as a second tab row. */}
+      <div className="mt-4 flex justify-end">
+        <SelectField
+          label="Period"
+          value={timeframe}
+          onChange={(value) => setPicked(value as Timeframe)}
+          options={Object.keys(TIMEFRAME_LABEL)}
+          labels={TIMEFRAME_LABEL}
+          size="md"
+          className="w-full sm:w-auto"
+        />
+      </div>
       {hasGames ? (
         <>
           <LeakVerdict username={name} model={model} timeframe={timeframe} step={steps[0]} />

@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/auth'
 import { usePlayerData } from '@/lib/queries'
 import { normalizeUsername } from '@/lib/username'
 import { playerHead } from '@/lib/pageTitle'
+import { formatUtcStamp } from '@/lib/utcStamp'
 
 export const Route = createFileRoute('/results/$username')({
   head: ({ params }) => playerHead('Results', params.username),
@@ -13,17 +14,6 @@ export const Route = createFileRoute('/results/$username')({
 })
 
 /** ISO timestamps from Supabase are already UTC; avoid Intl during render. */
-export function formatUtcStamp(iso: string) {
-  const normalized = iso.endsWith('Z') ? iso : `${iso}Z`
-  const date = new Date(normalized)
-  if (Number.isNaN(date.getTime())) return iso
-  const y = date.getUTCFullYear()
-  const m = String(date.getUTCMonth() + 1).padStart(2, '0')
-  const d = String(date.getUTCDate()).padStart(2, '0')
-  const hh = String(date.getUTCHours()).padStart(2, '0')
-  const mm = String(date.getUTCMinutes()).padStart(2, '0')
-  return `${y}-${m}-${d} ${hh}:${mm}`
-}
 
 function ResultsLayout() {
   const { username } = Route.useParams()

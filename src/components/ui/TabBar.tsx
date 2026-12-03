@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 export const tabItemVariants = cva(
-  'inline-flex min-h-11 shrink-0 cursor-pointer items-center border-b-2 px-3 font-mono text-[11px] uppercase tracking-[0.06em] disabled:cursor-not-allowed',
+  'inline-flex min-h-11 shrink-0 cursor-pointer items-center border-b-2 px-3 font-mono text-xs uppercase tracking-[0.08em] sm:px-4 disabled:cursor-not-allowed',
   {
     variants: {
       active: {

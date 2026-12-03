@@ -18,12 +18,12 @@ File routes in `src/routes/`. `$username` = Chess.com handle.
 | `/results/$username/openings` | `results.$username.openings.tsx` | White/Black lists, no peer column |
 | `/results/$username/strategy` | `results.$username.strategy.tsx` | Peer RPC |
 | `/results/$username/endgames` | `results.$username.endgames.tsx` | Peer RPC |
-| `/train/$username` | `train.$username.tsx` | Public. Hub: Drill, Puzzles, Opening trainer, Roadmap, All positions |
+| `/train/$username` | `train.$username.tsx` | Public. Hub: Drill, Puzzles, Openings, Study, All positions |
 | `/positions/$username` | `positions.$username.tsx` | Public read; filters → drill query |
 | `/drill/$username` | `drill.$username.tsx` | Public practice; attempts owner-only |
 | `/puzzles/$username` | `puzzles.$username.tsx` | Public |
-| `/trainer/$username` | `trainer.$username.tsx` | Public catalog; progress owner-only. `?tab=theory\|learn\|foundations\|endgames\|structures` `&study=` endgame convert |
-| `/roadmap/$username` | `roadmap.$username.tsx` | `?tab=structures&structure=` |
+| `/trainer/$username` | `trainer.$username.tsx` | Openings. Public catalog; progress owner-only. `?tab=theory\|learn`. Old `?tab=foundations\|endgames\|structures` links redirect to `/roadmap` (`beforeLoad`) |
+| `/roadmap/$username` | `roadmap.$username.tsx` | Study. `?tab=` (none = roadmap) `\|endgames\|structures`; `&node=` roadmap topic, `&structure=` structure lab, `&study=` endgame convert (board mode) |
 | `/review` | `review.tsx` / `review.index.tsx` | Ephemeral |
 | `/review/$username` | `review.$username.tsx` | Ephemeral; live analysis uses shared depth prefs |
 | `/analyze/$username` | `analyze.$username.tsx` | Owner sync UI |

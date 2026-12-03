@@ -314,7 +314,7 @@ export function PuzzleBoard({
             </div>
           ) : null}
         </Panel>
-        <div className="mt-auto grid shrink-0 grid-cols-2 gap-2">
+        <div className="grid shrink-0 grid-cols-2 gap-2">
           <Button variant="ghost" className="w-full" onClick={retry}>
             Try again
           </Button>
