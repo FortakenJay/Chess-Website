@@ -259,7 +259,7 @@ function ImportPage() {
             multiple
             disabled={busy}
             onChange={(event) => setFiles([...(event.target.files ?? [])])}
-            className="text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:border file:border-line file:bg-surface-2 file:px-3 file:font-mono file:text-[11px] file:uppercase file:tracking-[0.06em] file:text-ink"
+            className="text-sm text-muted"
           />
           <p className="text-xs text-muted">
             The camera saves one file per game in its <span className="font-mono">exports/</span> folder. A file with
@@ -398,7 +398,7 @@ function GameRow({
           checked={row.include}
           disabled={disabled}
           onChange={(event) => onChange({ include: event.target.checked })}
-          className="mt-1 size-4 shrink-0 accent-[var(--color-accent)]"
+          className="mt-1 size-4 shrink-0"
         />
         <label htmlFor={`${id}-include`} className="min-w-0 flex-1">
           <span className="block font-mono text-xs text-muted tabular">

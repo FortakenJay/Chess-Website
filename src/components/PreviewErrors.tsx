@@ -180,7 +180,7 @@ export function PreviewErrors({ rows }: { rows: PreviewPosition[] }) {
                 <button
                   type="button"
                   onClick={nextPosition}
-                  className="border border-ink px-3 py-1.5 text-sm hover:bg-surface-2 hover:text-ink"
+                  className="border border-bone/50 px-3 py-1.5 text-sm text-bone hover:border-bone hover:bg-surface-2"
                 >
                   Next error
                 </button>

@@ -24,3 +24,4 @@ MUST:
 MUST NOT: desktop-first layouts; width-only board sizing; hover-only essential actions.
 
 See humans: `docs/humans/_shared/Shared.md`. Rule: `.cursor/rules/ui-shell.mdc`.
+- Secondary buttons are bone (`border-bone/50 text-bone`), never white. Native controls (select chevrons, file buttons, checkboxes, number spinners, scrollbars) are themed once in `styles.css`; do not restyle them per page.
