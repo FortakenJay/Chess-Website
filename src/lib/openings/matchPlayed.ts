@@ -19,7 +19,7 @@ export function openingKeyTokens(name: string): string[] {
 }
 
 export function matchesOpeningQuery(
-  opening: { name: string; eco: string | null } | null | undefined,
+  opening: { name: string; eco?: string | null } | null | undefined,
   query: string,
 ): boolean {
   if (!opening?.name) return false

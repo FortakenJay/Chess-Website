@@ -4,7 +4,7 @@ import { Chessboard } from 'react-chessboard'
 import { PlaySplit } from '@/components/FittedBoardFrame'
 import { Button, Panel } from '@/components/ui'
 import { ENGINE_DISPLAY_NAME } from '@/lib/analysis/engine'
-import type { AnalysisBudget } from '@/lib/analysis/types'
+import type { AnalysisBudget, EngineLine } from '@/lib/analysis/types'
 import { productBoardStyles } from '@/lib/boardTheme'
 import { legalMoveStyles, nextSelectedSquare } from '@/lib/legalMoves'
 import { evaluateLines } from '@/lib/analyzeClient'
@@ -14,7 +14,7 @@ import { isLegalStudyFen } from '@/lib/roadmap/study'
 const HUMAN_LIKE_BUDGET: AnalysisBudget = { kind: 'depth', value: 10, multipv: 3 }
 const HUMAN_LIKE_EQUAL = 40
 
-function pickReply(fen: string, lines: { bestMove: string; cp: number; pvSan: string[] }[]) {
+function pickReply(fen: string, lines: EngineLine[]) {
   if (lines.length === 0) return null
   const stm: 'w' | 'b' = fen.split(' ')[1] === 'b' ? 'b' : 'w'
   const top = lines[0]!

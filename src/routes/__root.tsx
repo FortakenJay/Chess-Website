@@ -43,7 +43,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ({ error }) => (
     <div className="flex min-h-screen flex-col items-center justify-center gap-2 font-mono text-sm">
       <p className="text-blunder-text">Error</p>
-      <p className="text-muted">{error.message}</p>
+      <p className="text-muted">{error instanceof Error ? error.message : String(error)}</p>
     </div>
   ),
 })

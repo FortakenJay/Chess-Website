@@ -83,7 +83,7 @@ describe('openingScoreStats', () => {
     const games = Array.from({ length: 10 }, () => ({
       opening_name: 'London System',
       opening_eco: 'D02',
-      result: 'loss' as const,
+      result: 'loss',
       color: 'white',
     }))
     games[0] = { ...games[0]!, result: 'win' }

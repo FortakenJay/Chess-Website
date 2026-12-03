@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { trainingLoop, worstOpeningLeak } from './trainingLoop'
+import { trainingLoop, worstOpeningLeak, type LoopAction } from './trainingLoop'
+
+/** Not every link carries a search, so the union has to be narrowed before reading it. */
+function searchOf(action: LoopAction | undefined) {
+  return action && 'search' in action ? action.search : undefined
+}
 
 describe('worstOpeningLeak', () => {
   it('ranks high-volume losing branches and ignores tiny samples', () => {
     const london = Array.from({ length: 10 }, () => ({
       opening_name: 'London System',
       opening_eco: 'D02',
-      result: 'loss' as const,
+      result: 'loss',
       color: 'white',
     }))
     london[0] = { ...london[0]!, result: 'win' }
@@ -48,8 +53,8 @@ describe('trainingLoop', () => {
       search: { phase: 'opening', motif: 'hanging_piece', order: 'worst' },
     })
     expect(steps[1]?.title).toContain('Sicilian')
-    expect(steps[1]?.secondary?.search).toEqual({ tab: 'learn' })
-    expect(steps[3]?.primary.search).toEqual({ phase: 'endgame', order: 'worst' })
+    expect(searchOf(steps[1]?.secondary)).toEqual({ tab: 'learn' })
+    expect(searchOf(steps[3]?.primary)).toEqual({ phase: 'endgame', order: 'worst' })
     expect(steps[4]?.primary.to).toBe('/review/$username')
   })
 
@@ -62,8 +67,8 @@ describe('trainingLoop', () => {
       positions: [],
     })
     expect(steps.map((step) => step.id)).toEqual(['drill', 'opening', 'puzzles', 'endgame', 'review'])
-    expect(steps[0]?.primary.search).toEqual({ order: 'worst' })
-    expect(steps[1]?.primary.search).toEqual({ tab: 'learn' })
+    expect(searchOf(steps[0]?.primary)).toEqual({ order: 'worst' })
+    expect(searchOf(steps[1]?.primary)).toEqual({ tab: 'learn' })
     expect(steps[1]?.secondary?.to).toBe('/roadmap/$username')
   })
 })

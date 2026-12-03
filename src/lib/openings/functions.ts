@@ -21,7 +21,7 @@ export const extendOpeningLine = createServerFn({ method: 'GET' })
   .validator((data: { moves: string; side?: 'w' | 'b' }) => {
     const moves = typeof data?.moves === 'string' ? data.moves.trim() : ''
     if (!moves || moves.length > 400) throw new Error('Invalid move list')
-    const side = data?.side === 'b' ? 'b' : 'w'
+    const side: 'w' | 'b' = data?.side === 'b' ? 'b' : 'w'
     return { moves, side }
   })
   .handler(async ({ data }) => {
