@@ -63,9 +63,16 @@ Board games: `/import/<you>` (owner only, linked from Sync) reads PGN files from
 PGN, asks which side you played, analyses them in the browser and stores them with `time_class = 'otb'`
 and a `game_link` starting `otb:`. They count in Results and Drill like Chess.com games.
 
-Club report: every Monday a cron posts each club player's week to Discord: games played (board games
-counted), where they leaked, and a link to drill exactly that. Set `CLUB_USERNAMES` and
-`DISCORD_WEBHOOK_URL` in Vercel to turn it on; `/api/weekly-report?dry=1` shows the message first.
+### Club features (untested, off by default)
+
+Built for a chess club night and never run with a real club. Both stay off until switched on.
+
+- **Weekly leak report to Discord.** Every Monday a cron posts each club player's week: games played
+  (board games counted), where they leaked, and a link to drill exactly that. Turn it on with
+  `CLUB_USERNAMES` and `DISCORD_WEBHOOK_URL` in Vercel; `/api/weekly-report?dry=1` shows the message
+  first. Without both, the cron does nothing.
+- **Named boards.** The Chess YOLO Vision camera can label each game with the board and the players
+  (`play --board 3 --white … --black …`), so imports here find each player's side by username.
 
 ## Setup
 
